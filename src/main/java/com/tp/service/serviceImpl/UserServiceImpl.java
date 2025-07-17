@@ -1,8 +1,8 @@
-package com.tp.service.serviceImpl;
+package com.tp.service.serviceimpl;
 
-import com.tp.constants.Constant;
 import com.tp.constants.ExceptionConstant;
 import com.tp.exceptions.UserNotFoundException;
+import com.tp.model.dto.LoginRequestDto;
 import com.tp.model.dto.UserDto;
 import com.tp.model.entities.User;
 import com.tp.repository.UserRepository;
@@ -15,15 +15,26 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final ModelMapper modelMapper;
+
+    @Override
+    public UserDto login(LoginRequestDto loginRequestDto) {
+        User user = userRepository.findUserByEmail(loginRequestDto.getEmail());
+
+        if (user == null) {
+            throw new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
+        }
+
+        return modelMapper.map(user, UserDto.class);
+    }
+
+
     @Override
     public void deleteUserByMobileNum(String mobileNumber) {
         User user= userRepository.findUserByMobileNumber(mobileNumber);
@@ -85,6 +96,12 @@ public class UserServiceImpl implements UserService {
         return usersPage.map(user -> modelMapper.map(user, UserDto.class));
     }
 
+    @Override
+    public UserDto getUserByEmail(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND));
 
+        return modelMapper.map(user, UserDto.class);
+    }
 
 }

@@ -1,6 +1,7 @@
 package com.tp.controller;
 
 import com.tp.constants.Constant;
+import com.tp.model.dto.LoginRequestDto;
 import com.tp.model.dto.ResponseDto;
 import com.tp.model.dto.UserDto;
 import com.tp.service.UserService;
@@ -17,6 +18,13 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
+
+    @PostMapping("/login")
+    public ResponseEntity<ResponseDto<UserDto>> login(@RequestBody LoginRequestDto loginRequestDto) {
+        UserDto userDto = userService.login(loginRequestDto);
+        return ResponseEntity.ok(
+                new ResponseDto<>(200, "Login successful", userDto));
+    }
     @DeleteMapping("/deleteByMobileNumber")
     public ResponseEntity<ResponseDto>deleteUserByMobileNum(@RequestParam String mobileNumber){
             userService.deleteUserByMobileNum(mobileNumber);
@@ -57,7 +65,11 @@ public class UserController {
         );
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
-
+    @GetMapping("/email/{email}")
+    public ResponseEntity<ResponseDto<UserDto>> getUserByEmail(@PathVariable String email) {
+        UserDto userDto = userService.getUserByEmail(email);
+        return ResponseEntity.ok(new ResponseDto<>(200, "User fetched successfully", userDto));
+    }
 
 
 }
