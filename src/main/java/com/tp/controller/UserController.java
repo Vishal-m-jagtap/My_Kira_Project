@@ -1,22 +1,37 @@
 package com.tp.controller;
 
 import com.tp.constants.Constant;
+import com.tp.model.dto.LoginRequestDto;
+import com.tp.model.dto.RegisterRequestDto;
 import com.tp.model.dto.ResponseDto;
 import com.tp.model.dto.UserDto;
 import com.tp.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+
 
 @RestController
 @RequestMapping("/user")
 @RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
+
+    @PostMapping("/register")
+    public ResponseEntity<ResponseDto<UserDto>> register(@Valid @RequestBody RegisterRequestDto requestDto) {
+        UserDto userDto = userService.registerUser(requestDto);
+        return ResponseEntity.ok(new ResponseDto<>(200, "Login successful", userDto));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<String> login(@RequestBody LoginRequestDto loginRequestDto) {
+        String token = userService.login(loginRequestDto);
+        return ResponseEntity.status(HttpStatus.OK).body(token);
+    }
     @DeleteMapping("/deleteByMobileNumber")
     public ResponseEntity<ResponseDto>deleteUserByMobileNum(@RequestParam String mobileNumber){
             userService.deleteUserByMobileNum(mobileNumber);
@@ -44,8 +59,7 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(HttpStatus.OK.value(),Constant.USER_UPDATED_SUCCESS,userDto1));
     }
     @GetMapping("/getAllUsers")
-    public ResponseEntity<ResponseDto<Page<UserDto>>> getAllUsers(
-            @RequestParam(defaultValue = "0") int page,
+    public ResponseEntity<ResponseDto<Page<UserDto>>> getAllUsers(@RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
 
         Page<UserDto> users = userService.getAllUsers(page, size);
@@ -57,7 +71,11 @@ public class UserController {
         );
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
-
+    @GetMapping("/email/{email}")
+    public ResponseEntity<ResponseDto<UserDto>> getUserByEmail(@PathVariable String email) {
+        UserDto userDto = userService.getUserByEmail(email);
+        return ResponseEntity.ok(new ResponseDto<>(200, "User fetched successfully", userDto));
+    }
 
 
 }

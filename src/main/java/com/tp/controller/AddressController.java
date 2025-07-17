@@ -1,0 +1,73 @@
+package com.tp.controller;
+
+import com.tp.constants.Constant;
+import com.tp.model.dto.AddressDto;
+import com.tp.model.dto.ResponseDto;
+import com.tp.model.entities.Address;
+import com.tp.model.entities.User;
+import com.tp.service.AddressService;
+import com.tp.service.UserService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/address")
+@RequiredArgsConstructor
+public class AddressController {
+    private final AddressService addressService;
+    private final UserService userService;
+
+
+    @PostMapping("/add")
+    public ResponseEntity<ResponseDto<AddressDto>> addAddress(@Valid @RequestBody AddressDto addressDto) {
+        User user = userService.getUserById(addressDto.getUserId());
+        AddressDto savedAddressDto = addressService.addAddress(addressDto, user);
+
+        return new ResponseEntity<>(new ResponseDto<>(HttpStatus.CREATED.value(),
+                "Address added successfully", savedAddressDto), HttpStatus.CREATED);
+    }
+
+
+    @PostMapping("/addMultiple")
+    public ResponseEntity<ResponseDto<List<AddressDto>>> addMultipleAddresses(
+            @Valid @RequestBody List<AddressDto> addressDtos) {
+
+        if (addressDtos.isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(new ResponseDto<>(400, "Address list is empty", null));
+        }
+
+        // Assuming all addresses belong to the same user (userId in first DTO)
+        User user = userService.getUserById(addressDtos.get(0).getUserId());
+
+        List<AddressDto> savedAddresses = addressService.addAddresses(addressDtos, user);
+
+        return new ResponseEntity<>(new ResponseDto<>(HttpStatus.CREATED.value(),
+                "Addresses added successfully", savedAddresses), HttpStatus.CREATED);
+    }
+
+    @DeleteMapping("/delete/{addressId}")
+    public ResponseEntity<String> deleteAddress(@PathVariable int addressId) {
+        addressService.deleteAddressById(addressId);
+        return ResponseEntity.ok("Address deleted successfully");
+    }
+
+    @DeleteMapping("/user/{userId}/delete/{addressId}")
+    public ResponseEntity<String> deleteUserAddress(
+            @PathVariable int userId,
+            @PathVariable int addressId) {
+        addressService.deleteAddressByUserIdAndAddressId(userId, addressId);
+        return ResponseEntity.ok("Address deleted successfully");
+    }
+    @GetMapping("/getAllAddresses")
+    public ResponseEntity<ResponseDto>getAllAddresses(@RequestParam String email){
+        List<AddressDto>addresses=addressService.getAllAddresses(email);
+        return ResponseEntity.status(HttpStatus.OK).
+                body(new ResponseDto(HttpStatus.OK.value(), Constant.All_ADDRESSES_OF_USER_FETCHED_SUCCESS,addresses));
+    }
+}

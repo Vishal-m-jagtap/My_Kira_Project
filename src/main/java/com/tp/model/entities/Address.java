@@ -17,6 +17,7 @@ public class Address {
     @JoinColumn(name = "user_id")
     private User user;
 
+
     private String flatNumber;
     private String building;
     private String apartment;

@@ -15,6 +15,7 @@ public class Inventory extends BaseEntity {
 
     @OneToOne
     @JoinColumn(name = "product_id", unique = true)
+    @ToString.Exclude
     private Product product;
 
     private int availableStock;

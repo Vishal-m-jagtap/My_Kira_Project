@@ -16,7 +16,7 @@ public class CartItem {
     private int id;
 
     @ManyToOne
-    @JoinColumn(name = "cart_id")
+    @JoinColumn(name = "cart_id" )
     private Cart cart;
 
     @ManyToOne

@@ -18,11 +18,8 @@ public class OrderDto {
 
     private String userName;
 
-    @NotBlank(message = "Status is required")
-    private String status;
+    @NotNull(message = "User ID is required")
+    private int orderId;
 
-    @DecimalMin(value = "0.0", message = "Total amount must be positive")
-    private double totalAmount;
 
-    private String orderDate;
 }
