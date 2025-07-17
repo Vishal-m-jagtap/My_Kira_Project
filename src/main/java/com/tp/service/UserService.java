@@ -1,12 +1,20 @@
 package com.tp.service;
 
-import com.tp.model.dto.LoginRequestDto;
-import com.tp.model.entities.User;
+import com.tp.model.dto.UserDto;
+import org.springframework.data.domain.Page;
+
+import java.util.List;
 
 public interface UserService {
-    User login(LoginRequestDto loginRequestDto);
+    void deleteUserByMobileNum(String mobileNumber);
 
     void deleteUserByEmail(String email);
 
-    User findUserByEmail(String email);
+    void deleteUserById(int id);
+
+    UserDto updateUserByMobileNumber(String mobileNumber,UserDto userDto);
+
+    UserDto updateUserByEmail(String email, UserDto userDto);
+
+    public Page<UserDto> getAllUsers(int pageNumber, int pageSize);
 }
