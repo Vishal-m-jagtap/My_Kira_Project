@@ -27,7 +27,7 @@ public class UserServiceImpl implements UserService {
     public UserDto login(LoginRequestDto loginRequestDto) {
         User user = userRepository.findUserByEmail(loginRequestDto.getEmail());
 
-        if (user == null || !user.getPassword().equals(loginRequestDto.getPassword())) {
+        if (user == null) {
             throw new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
         }
 
