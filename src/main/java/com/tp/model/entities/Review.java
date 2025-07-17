@@ -3,7 +3,7 @@ package com.tp.model.entities;
 import com.tp.model.baseEntities.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
-import org.apache.catalina.User;
+
 
 import java.time.LocalDateTime;
 

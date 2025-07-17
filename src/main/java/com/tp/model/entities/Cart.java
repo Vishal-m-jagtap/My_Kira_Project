@@ -2,7 +2,6 @@ package com.tp.model.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.apache.catalina.User;
 
 import java.time.LocalDateTime;
 import java.util.List;

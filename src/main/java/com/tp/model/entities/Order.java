@@ -5,7 +5,7 @@ import com.tp.model.baseEntities.OrderBaseEntity;
 import com.tp.model.enums.OrderStatus;
 import jakarta.persistence.*;
 import lombok.*;
-import org.apache.catalina.User;
+
 
 import java.time.LocalDateTime;
 
