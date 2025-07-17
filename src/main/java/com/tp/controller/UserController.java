@@ -33,8 +33,9 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(HttpStatus.OK.value(),Constant.USER_DELETED_SUCCESS,null));
     }
     @PatchMapping("/updateUserByMobileNumber")
-    public ResponseEntity<ResponseDto>updateUserByMobileNumber(@RequestParam String mobileNumber,@RequestBody UserDto userDto){       UserDto userDto1= userService.updateUserByMobileNumber(mobileNumber,userDto);
-        System.out.println("mobile number ");
+    public ResponseEntity<ResponseDto>updateUserByMobileNumber(@RequestParam String mobileNumber,@RequestBody UserDto userDto){
+        UserDto userDto1= userService.updateUserByMobileNumber(mobileNumber,userDto);
+        System.out.println("mobile number "+ mobileNumber);
        return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(HttpStatus.OK.value(),Constant.USER_UPDATED_SUCCESS,userDto1));
     }
     @PatchMapping("/updateUserByEmail")
@@ -54,7 +55,6 @@ public class UserController {
                 Constant.ALL_USERS_FETCHED,
                 users
         );
-
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
