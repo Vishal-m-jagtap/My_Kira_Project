@@ -1,6 +1,9 @@
 package com.tp.exceptionhandler;
 
 
+import com.tp.exceptions.BadCredentials;
+import com.tp.exceptions.CategoryNotFoundException;
+import com.tp.exceptions.ProductNotFoundException;
 import com.tp.exceptions.UserNotFoundException;
 import com.tp.model.dto.ErrorResponseDto;
 import org.springframework.http.HttpStatus;
@@ -21,6 +24,37 @@ public class GlobalExceptionHandler {
                 webRequest.getDescription(false),
                 HttpStatus.NOT_FOUND,
                 userNotFoundException.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(CategoryNotFoundException.class)
+    public ResponseEntity<ErrorResponseDto>CategoryNotFoundException(CategoryNotFoundException categoryNotFoundException, WebRequest webRequest){
+        ErrorResponseDto errorResponseDto=new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.NOT_FOUND,
+                categoryNotFoundException.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
+    @ExceptionHandler(BadCredentials.class)
+    public ResponseEntity<ErrorResponseDto>badCredentials(BadCredentials badCredentials, WebRequest webRequest){
+        ErrorResponseDto errorResponseDto=new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.BAD_REQUEST,
+                badCredentials.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponseDto);
+    }
+    @ExceptionHandler(ProductNotFoundException.class)
+    public ResponseEntity<ErrorResponseDto>productNotFoundException(ProductNotFoundException productNotFoundException, WebRequest webRequest){
+        ErrorResponseDto errorResponseDto=new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.NOT_FOUND,
+                productNotFoundException.getMessage(),
                 LocalDateTime.now()
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
