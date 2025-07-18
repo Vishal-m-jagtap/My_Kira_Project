@@ -111,6 +111,17 @@ public class UserServiceImpl implements UserService {
         return modelMapper.map(user, UserDto.class);
     }
 
+    public User getUserById(int id) {
+        Optional<User> user = userRepository.findById(id);
+        if(user.isEmpty())
+        {
+            new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
+        }
+
+        return user.orElse(null);
+
+    }
+
     public UserDto registerUser(RegisterRequestDto requestDto) {
         Optional<User> existingUser = userRepository.findByEmail(requestDto.getEmail());
         if (existingUser.isPresent()) {
@@ -138,5 +149,7 @@ public class UserServiceImpl implements UserService {
         UserDto userDto = modelMapper.map(savedUser, UserDto.class);
         return userDto;
     }
+
+
 
 }
