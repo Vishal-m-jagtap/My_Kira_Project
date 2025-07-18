@@ -27,5 +27,11 @@ public class CategoryController {
 //        List<String>
 //    }
 
+    @GetMapping("/getAllCategories")
+    public ResponseEntity<ResponseDto<List<CategoryDto>>> getAllCategories() {
+        List<CategoryDto> categories = categoryService.getAllCategories();
+        return ResponseEntity.ok(new ResponseDto<>(200, "Fetch all categories successfully!", categories));
+    }
+
 
 }

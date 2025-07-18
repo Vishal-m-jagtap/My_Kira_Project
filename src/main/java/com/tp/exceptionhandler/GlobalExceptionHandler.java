@@ -1,6 +1,9 @@
 package com.tp.exceptionhandler;
 
 
+import com.tp.exceptions.CategoryNotFoundException;
+import com.tp.exceptions.ProductAlreadyExist;
+import com.tp.exceptions.UnauthorizedException;
 import com.tp.exceptions.UserNotFoundException;
 import com.tp.model.dto.ErrorResponseDto;
 import org.springframework.http.HttpStatus;
@@ -24,5 +27,40 @@ public class GlobalExceptionHandler {
                 LocalDateTime.now()
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
+
+
+    @ExceptionHandler(ProductAlreadyExist.class)
+    public ResponseEntity<ErrorResponseDto> handleProductExists(ProductAlreadyExist productAlreadyExist, WebRequest webRequest) {
+       ErrorResponseDto errorResponseDto = new ErrorResponseDto(
+         webRequest.getDescription(false),
+         HttpStatus.ALREADY_REPORTED,
+         productAlreadyExist.getMessage(),
+         LocalDateTime.now()
+       );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(CategoryNotFoundException.class)
+    public ResponseEntity<ErrorResponseDto> handleCategoryNotFound(CategoryNotFoundException categoryNotFoundException, WebRequest webRequest) {
+        ErrorResponseDto errorResponseDto=new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.NOT_FOUND,
+                categoryNotFoundException.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(UnauthorizedException.class)
+    public ResponseEntity<ErrorResponseDto> handleUnauthorized(UnauthorizedException unauthorizedException, WebRequest webRequest) {
+
+        ErrorResponseDto errorResponseDto=new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.UNAUTHORIZED,
+                unauthorizedException.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponseDto);
     }
 }
