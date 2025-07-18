@@ -1,7 +1,12 @@
 package com.tp.service.serviceImpl;
 
+import com.tp.constants.ExceptionConstant;
+import com.tp.exceptions.CategoryNotFoundException;
+import com.tp.exceptions.UserNotFoundException;
 import com.tp.model.dto.CategoryDto;
+import com.tp.model.dto.UserDto;
 import com.tp.model.entities.Category;
+import com.tp.model.entities.User;
 import com.tp.repository.CategoryRepository;
 import com.tp.service.CategoryService;
 import lombok.RequiredArgsConstructor;
@@ -32,4 +37,25 @@ public class CategoryServiceImpl implements CategoryService {
                 .map(category -> modelMapper.map(category, CategoryDto.class))
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public void deleteCategoryByName(String name) {
+        Category category=categoryRepository.findCategoryByName(name);
+        if (category==null){
+            throw new CategoryNotFoundException(ExceptionConstant.CATEGORY_NOT_FOUND);
+        }
+        categoryRepository.delete(category);
+    }
+
+    @Override
+    public CategoryDto updateCategoryByName(String name, CategoryDto updatedCategoryDto) {
+        Category category = categoryRepository.findCategoryByName(name);
+        if (category == null) {
+            throw new CategoryNotFoundException(ExceptionConstant.CATEGORY_NOT_FOUND);
+        }
+        modelMapper.map(updatedCategoryDto, category);
+        Category updated = categoryRepository.save(category);
+        return modelMapper.map(updated, CategoryDto.class);
+    }
+
 }

@@ -4,6 +4,7 @@ import com.tp.constants.Constant;
 import com.tp.model.dto.CategoryDto;
 import com.tp.model.dto.ResponseDto;
 import com.tp.service.CategoryService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,6 +32,19 @@ public class CategoryController {
     public ResponseEntity<ResponseDto<List<CategoryDto>>> getAllCategories() {
         List<CategoryDto> categories = categoryService.getAllCategories();
         return ResponseEntity.ok(new ResponseDto<>(200, "Fetch all categories successfully!", categories));
+    }
+
+    @DeleteMapping("/deleteCategory")
+    public ResponseEntity<ResponseDto> deleteCategoryByName(@RequestParam String name){
+        categoryService.deleteCategoryByName(name);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ResponseDto<>(HttpStatus.OK.value(), Constant.CATEGORY_DELETED_SUCCESS,null));
+    }
+    @PutMapping("/{name}")
+    public ResponseEntity<ResponseDto<CategoryDto>> updateCategoryByName(@PathVariable String name, @Valid
+                @RequestBody CategoryDto updatedCategoryDto) {
+        CategoryDto updatedCategory = categoryService.updateCategoryByName(name, updatedCategoryDto);
+        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.CATEGORY_UPDATED_SUCCESS, updatedCategory));
     }
 
 

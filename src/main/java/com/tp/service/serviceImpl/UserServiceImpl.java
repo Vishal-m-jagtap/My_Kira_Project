@@ -1,7 +1,8 @@
-package com.tp.service.serviceImpl;
+package com.tp.service.serviceimpl;
 
 import com.tp.constants.ExceptionConstant;
 import com.tp.exceptions.UserAlreadyExistException;
+import com.tp.exceptions.BadCredentials;
 import com.tp.exceptions.UserNotFoundException;
 import com.tp.model.dto.LoginRequestDto;
 import com.tp.model.dto.RegisterRequestDto;
@@ -37,7 +38,9 @@ public class UserServiceImpl implements UserService {
         if (user == null) {
             throw new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
         }
-
+        else if(!user.getPassword().equals(loginRequestDto.getPassword())){
+            throw new BadCredentials(ExceptionConstant.USER_CREDENTIALS);
+        }
         return modelMapper.map(user, UserDto.class);
     }
 
