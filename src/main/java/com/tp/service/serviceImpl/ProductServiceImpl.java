@@ -44,6 +44,9 @@ public class ProductServiceImpl implements ProductService {
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
     private final ModelMapper modelMapper;
+    private final UserRepository userRepository;
+    private final CategoryService categoryService;
+    private final InventoryRepository inventoryRepository;
 
     @Override
     public Page<ProductDto> getProductsByCategory(String name, int page, int size) {
@@ -78,12 +81,7 @@ public class ProductServiceImpl implements ProductService {
 
 
 
-    private final UserRepository userRepository;
-    private final ProductRepository productRepository;
-    private final CategoryRepository categoryRepository;
-    private final CategoryService categoryService;
-    private final ModelMapper modelMapper;
-    private final InventoryRepository inventoryRepository;
+
 
     public void addProductWithImage(ProductDto dto, MultipartFile imageFile, Principal principal) throws IOException {
         // Check if user is Admin (pseudo-code)
