@@ -1,13 +1,8 @@
 package com.tp.exceptionhandler;
 
 
+import com.tp.exceptions.*;
 import com.tp.exceptions.CategoryNotFoundException;
-import com.tp.exceptions.ProductAlreadyExist;
-import com.tp.exceptions.UnauthorizedException;
-import com.tp.exceptions.BadCredentials;
-import com.tp.exceptions.CategoryNotFoundException;
-import com.tp.exceptions.ProductNotFoundException;
-import com.tp.exceptions.UserNotFoundException;
 import com.tp.model.dto.ErrorResponseDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -93,6 +88,17 @@ public class GlobalExceptionHandler {
                 webRequest.getDescription(false),
                 HttpStatus.NOT_FOUND,
                 productNotFoundException.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(OrderNotAvailable.class)
+    public ResponseEntity<ErrorResponseDto> orderNotAvailable(OrderNotAvailable orderNotAvailable, WebRequest webRequest) {
+        ErrorResponseDto errorResponseDto = new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.NOT_FOUND,
+                orderNotAvailable.getMessage(),
                 LocalDateTime.now()
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
