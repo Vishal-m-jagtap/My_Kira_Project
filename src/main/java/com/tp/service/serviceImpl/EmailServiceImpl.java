@@ -17,10 +17,9 @@ public class EmailServiceImpl implements EmailService {
     @Autowired
     private JavaMailSender javaMailSender;
 
+
     @Value("${spring.mail.username}")
     private String fromEmail;
-
-
 
     @Override
     public void sendRegistrationEmail(String from, String to, String name) {

@@ -29,6 +29,7 @@ public class Product extends BaseEntity {
     private double price;
     private String brand;
     private double discount;
+    @Column(nullable = false)
     private int maxPurchaseQuantity;
 
     @Lob

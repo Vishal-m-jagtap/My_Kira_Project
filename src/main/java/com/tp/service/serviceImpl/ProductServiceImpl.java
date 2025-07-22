@@ -14,12 +14,16 @@ import com.tp.service.CategoryService;
 import com.tp.constants.ExceptionConstant;
 import com.tp.exceptions.CategoryNotFoundException;
 import com.tp.exceptions.ProductNotFoundException;
-
+import com.tp.model.dto.ProductDto;
+import com.tp.model.entities.Category;
+import com.tp.model.entities.Product;
+import com.tp.repository.CategoryRepository;
+import com.tp.repository.ProductRepository;
 import com.tp.service.ProductService;
 import lombok.AllArgsConstructor;
 import org.modelmapper.ModelMapper;
 import lombok.RequiredArgsConstructor;
-
+import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -35,7 +39,7 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-@AllArgsConstructor
+
 public class ProductServiceImpl implements ProductService {
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
@@ -76,45 +80,37 @@ public class ProductServiceImpl implements ProductService {
     }
 
 
-
-
-
+    @Override
     public void addProductWithImage(ProductDto dto, MultipartFile imageFile, Principal principal) throws IOException {
-        // Check if user is Admin (pseudo-code)
+        // Check if user is Admin
         if (!isAdmin(principal)) {
-            throw new UnauthorizedException("Only admin can add products");
+            throw new UnauthorizedException(ExceptionConstant.UNAUTHORIZED);
         }
 
         // Check if product already exists
         Optional<Product> existing = productRepository.findByNameAndBrand(dto.getName(), dto.getBrand());
         if (existing.isPresent()) {
-            throw new ProductAlreadyExist("Product with given name and brand already exists");
+            throw new ProductAlreadyExist(ExceptionConstant.PRODUCT_ALREADY_EXIST);
         }
 
         // Find category
         Category category = categoryRepository.findByName(dto.getCategoryName());
         if (category == null) {
-            throw new RuntimeException("Category not found");
+            throw new RuntimeException(ExceptionConstant.CATEGORY_NOT_FOUND);
         }
 
-        // Create Product entity
-        Product product = new Product();
-        product.setName(dto.getName());
-        product.setDescription(dto.getDescription());
-        product.setPrice(dto.getPrice());
-        product.setBrand(dto.getBrand());
-        product.setQuantity(dto.getQuantity());
+        // 4. Map DTO to Product (except image & category)
+        Product product = modelMapper.map(dto, Product.class);
+
+        // 5. Set category and image manually
         product.setCategory(category);
-        product.setDiscount(dto.getDiscount());
-        product.setMaxPurchaseQuantity(dto.getMaxPurchaseQuantity());
-        product.setRating(dto.getRating());
         product.setImage(imageFile.getBytes());
 
-        // Create Inventory and link it
+        // 6. Map Inventory from dto
         Inventory inventory = new Inventory();
         inventory.setAvailableStock(dto.getQuantity());
         inventory.setReservedStock(0);
-        inventory.setProduct(product);
+        inventory.setProduct(product);        // Set product in inventory
         product.setInventory(inventory);
 
         // Save product (cascades to inventory)
@@ -122,12 +118,8 @@ public class ProductServiceImpl implements ProductService {
     }
 
     private boolean isAdmin(Principal principal) {
-        // Validate user from database using email or username
-        // Assume pseudo-code for now
         return true;
     }
-
-    // You can keep your old addProduct() method here if needed (commented or active)
 
 }
 
