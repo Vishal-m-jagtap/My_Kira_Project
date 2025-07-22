@@ -21,6 +21,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -75,6 +76,7 @@ public class ProductServiceImpl implements ProductService {
         return productPage.map(product -> modelMapper.map(product, ProductDto.class));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @Override
     public void DeleteProductByName(String name) {
         Optional<Product> product = productRepository.getByName(name);
@@ -88,6 +90,7 @@ public class ProductServiceImpl implements ProductService {
         return productRepository.findBrandsByCategoryOrderByAvgRatingDesc(categoryId);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @Override
     public void addProductWithImage(ProductDto dto, MultipartFile imageFile, Principal principal) throws IOException {
         // Check if user is Admin
@@ -129,6 +132,7 @@ public class ProductServiceImpl implements ProductService {
         return true;
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @Override
     public ProductDto updateProduct(int id, ProductUpdateDto productDto) {
         Optional<Product> optionalProduct = productRepository.findById(id);
@@ -145,7 +149,7 @@ public class ProductServiceImpl implements ProductService {
         }
     }
 
-
+    @PreAuthorize("hasRole('ADMIN')")
     @Override
     public ProductDto updateImage(UpdateImageDto dto) {
         Product product = productRepository.findById(dto.getId())

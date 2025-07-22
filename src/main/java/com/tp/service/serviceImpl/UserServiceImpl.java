@@ -15,6 +15,7 @@ import com.tp.security.JwtUtil;
 import com.tp.service.EmailService;
 import com.tp.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
@@ -41,23 +42,40 @@ public class UserServiceImpl implements UserService {
 
     private final JwtUtil jwtUtil;
     private final BCryptPasswordEncoder encoder;
+    private final TokenBlacklistService tokenBlacklistService;
+
 
     @Value("${spring.mail.username}")
     private String fromEmail;
 
-    @Override
+ @Override
     public String login(LoginRequestDto loginRequestDto) {
         Optional<User> user = userRepository.findByEmail(loginRequestDto.getEmail());
-        if (!user.isPresent()) {            throw new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
+        if (!user.isPresent()) {
+            throw new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
         }
         if (encoder.matches(loginRequestDto.getPassword(), user.get().getPassword())) {
-            user.get().setStatus(ACTIVE);
             String token = jwtUtil.generateToken(loginRequestDto.getEmail(), user.get().getRole().name());
             return token;
         }
         throw new BadCredentials(ExceptionConstant.WRONG_PASSWORD);
     }
 
+    @Override
+    public void logout(String authHeader, Authentication authentication) {
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            String jwt = authHeader.substring(7);
+            tokenBlacklistService.add(jwt);
+        }
+
+        if (authentication != null) {
+            String email = authentication.name();
+            userRepository.findByEmail(email).ifPresent(user -> {
+                user.setStatus(UserStatus.INACTIVE);
+                userRepository.save(user);
+            });
+        }
+    }
 
 
     @Override
@@ -155,29 +173,18 @@ public class UserServiceImpl implements UserService {
     public UserDto registerUser(RegisterRequestDto requestDto) {
         Optional<User> existingUser = userRepository.findByEmail(requestDto.getEmail());
         if (existingUser.isPresent()) {
-            throw new UserAlreadyExistException(ExceptionConstant.USER_ALREADY_EXIST);
+            throw new UserAlreadyExistException("Email already exists");
         }
-
-        // Map DTO to entity
         User user = modelMapper.map(requestDto, User.class);
+        user.setPassword(encoder.encode(user.getPassword())); // <----- ENCODE HERE!
         user.setStatus(UserStatus.INACTIVE);
         user.setRole(UserRole.USER);
-
-        // Create and assign cart
         Cart cart = new Cart();
         cart.setUser(user);
         user.setCart(cart);
-//        user.setRole(user.getRole());
-
-        // Save user (and cascade saves cart if mapped)
         User savedUser = userRepository.save(user);
-
-        emailService.sendRegistrationEmail(fromEmail,user.getEmail(), user.getName());
-        System.out.println("Mail Sent Successfully.....");
-
-        // Map back to UserDto for response
-        UserDto userDto = modelMapper.map(savedUser, UserDto.class);
-        return userDto;
+        emailService.sendRegistrationEmail("noorainrsheikh@gmail.com",user.getEmail(), user.getName());
+        return modelMapper.map(savedUser, UserDto.class);
     }
 
 
@@ -208,4 +215,7 @@ public class UserServiceImpl implements UserService {
     }
 
 
+
 }
+
+

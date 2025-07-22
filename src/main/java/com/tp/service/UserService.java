@@ -3,6 +3,7 @@ package com.tp.service;
 import com.tp.model.dto.*;
 import com.tp.model.entities.User;
 import jakarta.validation.constraints.NotNull;
+import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.multipart.MultipartFile;
@@ -34,4 +35,6 @@ public interface UserService {
     public User getUserById(int id);
 
     public ResponseEntity<ResponseDto<UserResponseDto>> uploadProfileImageByEmail(String email, MultipartFile imageFile);
+
+    void logout(String authorization, Authentication authentication);
 }

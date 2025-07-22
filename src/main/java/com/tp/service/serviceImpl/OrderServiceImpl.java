@@ -17,11 +17,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
-import static com.tp.model.enums.OrderStatus.CANCELLED;
-import static com.tp.model.enums.OrderStatus.DELIVERED;
+
 
 @Transactional
 @Service
@@ -130,7 +128,7 @@ public class OrderServiceImpl implements OrderService {
         );
     }
 
-
+    @PreAuthorize("hasRole('ADMIN')")
     @Override
     public OrderResponseDto updateOrderStatus(int orderId, String status) {
         Optional<Order> orderOptional = orderRepository.findById(orderId);

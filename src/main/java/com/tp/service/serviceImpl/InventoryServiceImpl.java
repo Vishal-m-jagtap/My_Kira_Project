@@ -11,6 +11,7 @@ import com.tp.service.InventoryService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -36,7 +37,7 @@ public class InventoryServiceImpl implements InventoryService {
         return inventoryRepository.findAvailableStockByProduct_Id(productId);
     }
 
-
+    @PreAuthorize("hasRole('ADMIN')")
     @Override
     public InventoryDto addStock(int productId, int stock) {
         Inventory inventory = inventoryRepository.findByProductId(productId);

@@ -6,8 +6,10 @@ import com.tp.model.dto.RegisterRequestDto;
 import com.tp.model.dto.ResponseDto;
 import com.tp.model.dto.UserDto;
 import com.tp.service.UserService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,6 +34,11 @@ public class UserController {
     public ResponseEntity<String> login(@RequestBody LoginRequestDto loginRequestDto) {
         String token = userService.login(loginRequestDto);
         return ResponseEntity.status(HttpStatus.OK).body(token);
+    }
+    @PostMapping("/logout")
+    public ResponseEntity<String> logout(HttpServletRequest request, Authentication authentication) {
+        userService.logout(request.getHeader("Authorization"), authentication);
+        return ResponseEntity.ok("Logout successful. Your token is invalidated.");
     }
 
     @DeleteMapping("/deleteByMobileNumber")
