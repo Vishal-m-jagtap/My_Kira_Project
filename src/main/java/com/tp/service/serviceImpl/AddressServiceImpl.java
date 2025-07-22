@@ -2,6 +2,7 @@ package com.tp.service.serviceImpl;
 
 import com.tp.constants.ExceptionConstant;
 import com.tp.exceptions.AddressNotFoundException;
+import com.tp.exceptions.ResourceNotFoundException;
 import com.tp.exceptions.UserNotFoundException;
 import com.tp.model.dto.AddressDto;
 import com.tp.model.entities.Address;
@@ -25,9 +26,9 @@ public class AddressServiceImpl implements AddressService {
 
 
     public AddressDto getAddressByUserId(int userId) {
-        Address address=addressRepository.findAddressByUserId(userId);
-        if (address==null){
-        throw new AddressNotFoundException(ExceptionConstant.ADDRESS_NOT_FOUND);
+        Address address = addressRepository.findAddressByUserId(userId);
+        if (address == null) {
+            throw new AddressNotFoundException(ExceptionConstant.ADDRESS_NOT_FOUND);
         }
         return modelMapper.map(address,AddressDto.class);
 }

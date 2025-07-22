@@ -39,7 +39,6 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-@AllArgsConstructor
 public class ProductServiceImpl implements ProductService {
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
@@ -128,12 +127,8 @@ public class ProductServiceImpl implements ProductService {
     }
 
     private boolean isAdmin(Principal principal) {
-        // Validate user from database using email or username
-        // Assume pseudo-code for now
         return true;
     }
-
-    // You can keep your old addProduct() method here if needed (commented or active)
 
 }
 

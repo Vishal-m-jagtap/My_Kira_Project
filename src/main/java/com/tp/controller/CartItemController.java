@@ -3,6 +3,7 @@ package com.tp.controller;
 import com.tp.constants.Constant;
 import com.tp.model.dto.ResponseDto;
 import com.tp.service.AddressService;
+import com.tp.service.CartItemService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/cartitem")
 @RequiredArgsConstructor
 public class CartItemController {
-    private final AddressService.CartItemService cartItemService;
+    private final CartItemService cartItemService;
 
     @DeleteMapping("/delete/{userId}/{productId}")
     public ResponseEntity<ResponseDto<String>> deleteCartItemByProductId(

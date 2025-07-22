@@ -3,6 +3,7 @@ package com.tp.service.serviceImpl;
 import com.tp.constants.ExceptionConstant;
 import com.tp.exceptions.StockNotAvailable;
 import com.tp.model.dto.InventoryDto;
+import com.tp.model.dto.StockResponseDto;
 import com.tp.model.entities.Inventory;
 import com.tp.repository.InventoryRepository;
 import com.tp.service.InventoryService;
@@ -42,13 +43,6 @@ public class InventoryServiceImpl implements InventoryService {
                 .collect(Collectors.toList());
     }
 
-//    @Override
-//    public void updateAvailableStock(int productId, int newStock) {
-//        Inventory inventory = inventoryRepository.findByProduct_Id(productId)
-//                .orElseThrow(() -> new InventoryNotFoundForPassedProduct("Inventory not found for product ID: " + productId));
-//
-//        inventory.setAvailableStock(newStock);
-//        inventoryRepository.save(inventory);
-//    }
+
 
 }

@@ -59,20 +59,9 @@ public class ProductController {
             @RequestParam String name,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
+        Page<ProductDto> products = productService.findByName(name, page, size);
+        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.ALL_PRODUCT_FETCHED, products));}
 
-//    @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-//    public ResponseEntity<String> addProduct(
-//            @RequestPart("product") ProductDto productDto,
-//            @RequestPart("image") MultipartFile image,
-//            Principal principal) {
-//        try {
-//            productService.addProductWithImage(productDto, image, principal);
-//            return ResponseEntity.ok("Product added successfully");
-//        } catch (Exception e) {
-//            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-//                    .body("Failed to add product: " + e.getMessage());
-//        }
-//    }
 
     @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<String> addProduct(
@@ -89,8 +78,7 @@ public class ProductController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body("Failed to add product: " + e.getMessage());
         }
-        Page<ProductDto> products = productService.findByName(name, page, size);
-        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.ALL_PRODUCT_FETCHED, products));
+
     }
 
     @DeleteMapping("/deleteProduct")

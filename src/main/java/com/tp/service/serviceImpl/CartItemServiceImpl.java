@@ -6,12 +6,13 @@ import com.tp.model.entities.Cart;
 import com.tp.repository.CartItemRepository;
 import com.tp.repository.CartRepository;
 import com.tp.service.AddressService;
+import com.tp.service.CartItemService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class CartItemServiceImpl implements AddressService.CartItemService {
+public class CartItemServiceImpl implements CartItemService {
     private final CartRepository cartRepository;
     private final CartItemRepository cartItemRepository;
 

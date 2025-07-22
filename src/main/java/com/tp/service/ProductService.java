@@ -11,13 +11,7 @@ import java.util.Optional;
 
 public interface ProductService {
     Page<ProductDto> getProductsByCategory(String name, int page, int size);
-    Page<ProductDto> findByName(String name, int page, int size);
     void DeleteProductByName(String name);
     public void addProductWithImage(ProductDto dto, MultipartFile imageFile, Principal principal) throws IOException;
-    Page<ProductDto> getProductsByCategory(String name, int page, int size);
     Page<ProductDto> findByName(String name, int page, int size);
-    void DeleteProductByName(String name);
-    Page<ProductDto> getProductsByCategory(String name, int page, int size);
-    Page<ProductDto> findByName(String name, int page, int size);
-    void DeleteProductByName(String name);
 }

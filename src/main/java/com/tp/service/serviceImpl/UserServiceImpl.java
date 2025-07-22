@@ -1,4 +1,4 @@
-package com.tp.service.serviceimpl;
+package com.tp.service.serviceImpl;
 
 import com.tp.constants.ExceptionConstant;
 import com.tp.exceptions.UserAlreadyExistException;

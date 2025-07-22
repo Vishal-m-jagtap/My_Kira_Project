@@ -14,21 +14,7 @@ public class EmailServiceImpl implements EmailService {
     @Autowired
     private JavaMailSender javaMailSender;
 
-//    @Value("${spring.mail.username}")
-//    private String fromEmail;
-
-//    public void sendRegistrationEmail2(String toEmail,String subject,String body){
-//        SimpleMailMessage message=new SimpleMailMessage();
-//        message.setFrom("kharwarpy@rknec.edu");
-//        message.setTo(toEmail);
-//        message.setText(body);
-//        message.setSubject(subject);
-//
-//        javaMailSender.send(message);
-//        System.out.println("Mail Sent Successfully...");
-//    }
-
-    @Override
+   @Override
     public void sendRegistrationEmail(String from, String to, String name) {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setFrom("noorainrsheikh@gmail.com");
