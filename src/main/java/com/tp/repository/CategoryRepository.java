@@ -14,4 +14,5 @@ public interface CategoryRepository extends JpaRepository<Category,Integer> {
 
 //    Page<Category> findByCategoryName(String name, Pageable pageable);
 
+    Category findByName(String categoryName);
 }

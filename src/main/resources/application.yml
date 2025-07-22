@@ -7,7 +7,17 @@ spring:
     username: postgres
     password: root
     driver-class-name: org.postgresql.Driver
-
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: noorainrsheikh@gmail.com
+    password: dtsq kyam frdj yxno
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
   jpa:
     hibernate:
       ddl-auto: update  # or validate, create-drop, none
@@ -43,6 +53,8 @@ springdoc:
     path: /v3/api-docs
   default-produces-media-type: application/json
   default-consumes-media-type: application/json
+
+
 
 #logging:
 #  level:

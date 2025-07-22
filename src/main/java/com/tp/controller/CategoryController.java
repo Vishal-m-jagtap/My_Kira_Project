@@ -3,7 +3,6 @@ package com.tp.controller;
 import com.tp.constants.Constant;
 import com.tp.model.dto.CategoryDto;
 import com.tp.model.dto.ResponseDto;
-
 import com.tp.service.CategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +22,12 @@ public class CategoryController {
     public ResponseEntity<ResponseDto>createCategory(@RequestBody CategoryDto categoryDto){
         CategoryDto categoryDto1=categoryService.createCategory(categoryDto);
         return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(HttpStatus.OK.value(), Constant.CATEGORY_CREATED_SUCCESS,categoryDto1));
+    }
+
+    @GetMapping("/getAllCategories")
+    public ResponseEntity<ResponseDto<List<CategoryDto>>> getAllCategories() {
+        List<CategoryDto> categories = categoryService.getAllCategories();
+        return ResponseEntity.ok(new ResponseDto<>(200, "Fetch all categories successfully!", categories));
     }
 
     @DeleteMapping("/deleteCategory")

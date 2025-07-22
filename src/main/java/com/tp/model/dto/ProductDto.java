@@ -27,6 +27,9 @@ public class ProductDto {
     @NotBlank(message = "Brand is required")
     private String brand;
 
+    @NotBlank(message = "Category is required")
+    private String category;
+
     @DecimalMin(value = "0.0", message = "Discount cannot be negative")
     @DecimalMax(value = "100.0", message = "Discount cannot be more than 100%")
     private double discount;
@@ -40,4 +43,7 @@ public class ProductDto {
     @DecimalMin(value = "0.0", message = "Rating must be at least 0.0")
     @DecimalMax(value = "5.0", message = "Rating cannot be more than 5.0")
     private Double rating;
+
+//    @NotBlank(message = "Image size should be 10KB to 20KB")
+    private byte[] image;
 }

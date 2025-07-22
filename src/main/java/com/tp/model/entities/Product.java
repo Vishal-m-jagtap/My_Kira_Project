@@ -32,6 +32,8 @@ public class Product extends BaseEntity {
     private int maxPurchaseQuantity;
 
     @Lob
+    @Basic(fetch = FetchType.LAZY)
+    @Column(name = "image")
     private byte[] image;
 
     private Double rating;

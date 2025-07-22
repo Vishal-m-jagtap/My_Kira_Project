@@ -1,7 +1,9 @@
 package com.tp.service;
 
 import com.tp.model.dto.LoginRequestDto;
+import com.tp.model.dto.RegisterRequestDto;
 import com.tp.model.dto.UserDto;
+import com.tp.model.entities.User;
 import org.springframework.data.domain.Page;
 
 import java.util.List;
@@ -23,4 +25,8 @@ public interface UserService {
     public Page<UserDto> getAllUsers(int pageNumber, int pageSize);
 
     UserDto getUserByEmail(String email);
+
+    UserDto registerUser(RegisterRequestDto requestDto);
+
+    public User getUserById(int id);
 }

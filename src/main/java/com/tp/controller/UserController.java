@@ -2,9 +2,11 @@ package com.tp.controller;
 
 import com.tp.constants.Constant;
 import com.tp.model.dto.LoginRequestDto;
+import com.tp.model.dto.RegisterRequestDto;
 import com.tp.model.dto.ResponseDto;
 import com.tp.model.dto.UserDto;
 import com.tp.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -18,6 +20,12 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
+
+    @PostMapping("/register")
+    public ResponseEntity<ResponseDto<UserDto>> register(@Valid @RequestBody RegisterRequestDto requestDto) {
+        UserDto userDto = userService.registerUser(requestDto);
+        return ResponseEntity.ok(new ResponseDto<>(200, "Login successful", userDto));
+    }
 
     @PostMapping("/login")
     public ResponseEntity<ResponseDto<UserDto>> login(@RequestBody LoginRequestDto loginRequestDto) {
