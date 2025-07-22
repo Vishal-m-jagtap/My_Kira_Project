@@ -3,7 +3,6 @@ package com.tp.service;
 import com.tp.model.dto.AddressDto;
 import com.tp.model.entities.User;
 
-
 import java.util.List;
 
 public interface AddressService {

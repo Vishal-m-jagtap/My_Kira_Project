@@ -4,6 +4,8 @@ import com.tp.model.dto.CategoryDto;
 
 import java.util.List;
 
+import java.util.List;
+
 public interface CategoryService {
     CategoryDto createCategory(CategoryDto categoryDto);
 
@@ -12,4 +14,5 @@ public interface CategoryService {
 
     void deleteCategoryByName(String name);
     CategoryDto updateCategoryByName(String name, CategoryDto updatedCategoryDto);
+
 }

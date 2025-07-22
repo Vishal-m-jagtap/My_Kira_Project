@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -29,7 +30,9 @@ public class InventoryServiceImpl implements InventoryService {
                 map(inventory -> modelMapper.map(inventory,InventoryDto.class)).
                 collect(Collectors.toList());
     }
-
+    public int getQuantityOfProductById(int productId) {
+        return inventoryRepository.findAvailableStockByProduct_Id(productId);
+    }
     @Override
     public InventoryDto addStock(int productId, int stock) {
         Inventory inventory=inventoryRepository.findByProductId(productId);
@@ -37,7 +40,7 @@ public class InventoryServiceImpl implements InventoryService {
             throw new ProductsNotAvailable(ExceptionConstant.PRODUCTS_NOT_AVAILABLE);
         }
         inventory.setAvailableStock(inventory.getAvailableStock()+stock);
-       Inventory inventory1= inventoryRepository.save(inventory);
+        Inventory inventory1= inventoryRepository.save(inventory);
         return modelMapper.map(inventory1,InventoryDto.class);
     }
 
@@ -47,14 +50,16 @@ public class InventoryServiceImpl implements InventoryService {
 
     @Override
     public List<StockResponseDto> getAllStocks() {
-        return inventoryRepository.findAll()
-                .stream()
-                .map(inventory -> {
-                    StockResponseDto dto = new StockResponseDto();
-                    dto.setProductId(inventory.getProduct().getId());
-                    dto.setAvailableStock(inventory.getAvailableStock());
-                    return dto;
-                })
-                .collect(Collectors.toList());
+        List<Inventory> inventories = inventoryRepository.findAll();
+        List<StockResponseDto> stockResponseList = new ArrayList<>();
+
+        for (Inventory inventory : inventories) {
+            StockResponseDto dto = new StockResponseDto();
+            dto.setProductId(inventory.getProduct().getId());
+            dto.setAvailableStock(inventory.getAvailableStock());
+            stockResponseList.add(dto);
+        }
+
+        return stockResponseList;
     }
 }

@@ -1,9 +1,11 @@
 package com.tp.service.serviceImpl;
 
-import com.tp.model.entities.*;
+import com.tp.model.entities.Address;
+import com.tp.model.entities.Order;
+import com.tp.model.entities.OrderItem;
 import com.tp.service.EmailService;
 import lombok.RequiredArgsConstructor;
-
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
@@ -15,6 +17,9 @@ import java.util.List;
 public class EmailServiceImpl implements EmailService {
     private final JavaMailSender javaMailSender;
 
+
+    @Value("${spring.mail.username}")
+    private String fromEmail;
 
     public void sendRegistrationEmail(String from, String to, String name) {
         SimpleMailMessage message = new SimpleMailMessage();
@@ -99,7 +104,7 @@ public class EmailServiceImpl implements EmailService {
         sb.append("The Kira Team");
 
         mailMessage.setText(sb.toString());
-         javaMailSender.send(mailMessage);
+        javaMailSender.send(mailMessage);
     }
 
     @Override

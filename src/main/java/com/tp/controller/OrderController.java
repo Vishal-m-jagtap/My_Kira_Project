@@ -17,22 +17,22 @@ import java.io.Console;
 @RequiredArgsConstructor
 @RequestMapping("/order")
 public class OrderController {
-     private final OrderService orderService;
-     @PostMapping("/createOder")
+    private final OrderService orderService;
+    @PostMapping("/createOder")
     public ResponseEntity<ResponseDto>createOrder(@RequestBody OrderDto orderDto){
-               OrderResponseDto orderDto1=orderService.createOrder(orderDto);
-               return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(HttpStatus.OK.value(), Constant.YOUR_ORDER_CREATED_SUCCESS,orderDto1));
-     }
-     @PostMapping("/updateOrderStatus")
+        OrderResponseDto orderDto1=orderService.createOrder(orderDto);
+        return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(HttpStatus.OK.value(), Constant.YOUR_ORDER_CREATED_SUCCESS,orderDto1));
+    }
+    @PostMapping("/updateOrderStatus")
     public ResponseEntity<ResponseDto>updateOrderStatus(@RequestParam int orderId,@RequestParam String status){
-       OrderResponseDto orderResponseDto= orderService.updateOrderStatus(orderId,status);
-       return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(HttpStatus.OK.value(),Constant.ORDER_STATUS_UPDATED_SUCCESS,orderResponseDto));
-     }
+        OrderResponseDto orderResponseDto= orderService.updateOrderStatus(orderId,status);
+        return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(HttpStatus.OK.value(),Constant.ORDER_STATUS_UPDATED_SUCCESS,orderResponseDto));
+    }
     @PostMapping("/cancelOrder")
     public ResponseEntity<ResponseDto> cancelOrder(@RequestParam int orderId) {
         OrderResponseDto orderResponseDto = orderService.cancelOrder(orderId);
         return ResponseEntity.status(HttpStatus.OK)
                 .body(new ResponseDto(HttpStatus.OK.value(), Constant.ORDER_CANCELLED_SUCCESS, orderResponseDto));
     }
+    }
 
-}

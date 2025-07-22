@@ -1,18 +1,16 @@
 package com.tp.service.serviceImpl;
 
 import com.tp.constants.ExceptionConstant;
-import com.tp.exceptions.CanNotPurchaseMoreThenMaxQuantity;
-import com.tp.exceptions.CartIsNotPresent;
-import com.tp.exceptions.InsufficientStock;
-import com.tp.exceptions.ProductsNotAvailable;
+import com.tp.exceptions.*;
+import com.tp.model.entities.*;
+import com.tp.repository.*;
+import com.tp.exceptions.*;
 import com.tp.model.dto.CartDto;
 import com.tp.model.dto.CartItemDto;
 import com.tp.model.entities.Cart;
 import com.tp.model.entities.CartItem;
 import com.tp.model.entities.Inventory;
 import com.tp.model.entities.Product;
-import com.tp.repository.CartRepository;
-import com.tp.repository.ProductRepository;
 import com.tp.service.CartItemService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -30,6 +28,7 @@ public class CartItemServiceImpl implements CartItemService {
     private final ModelMapper modelMapper;
     private final CartRepository cartRepository;
     private final ProductRepository productRepository;
+    private final CartItemRepository cartItemRepository;
 
     @Override
     public CartDto addItems(CartItemDto cartItemDto) {
@@ -79,5 +78,38 @@ public class CartItemServiceImpl implements CartItemService {
 
         return cartDto;
     }
+    public String updateCartItemQuantity(int cartItemId, String action) {
+        CartItem cartItem = cartItemRepository.findById(cartItemId)
+                .orElseThrow(() -> new CartItemNotFoundException(ExceptionConstant.CART_ITEM_NOT_FOUND +" with ID: " + cartItemId));
+
+        Product product = cartItem.getProduct();
+        int maxPurchaseQuantity = product.getMaxPurchaseQuantity();
+
+        if ("increase".equalsIgnoreCase(action)) {
+            if (cartItem.getQuantity() >= maxPurchaseQuantity) {
+                throw new RuntimeException("Cannot increase quantity beyond max allowed: " + maxPurchaseQuantity);
+            }
+            cartItem.setQuantity(cartItem.getQuantity() + 1);
+            cartItemRepository.save(cartItem);
+            return "Quantity increased to " + cartItem.getQuantity();
+
+        } else if ("decrease".equalsIgnoreCase(action)) {
+            if (cartItem.getQuantity() <= 1) {
+                cartItemRepository.delete(cartItem);
+                return "Item removed from cart as quantity reached zero";
+            }
+            cartItem.setQuantity(cartItem.getQuantity() - 1);
+            cartItemRepository.save(cartItem);
+            return "Quantity decreased to " + cartItem.getQuantity();
+
+        } else {
+            throw new IllegalArgumentException("Invalid action: " + action + ". Must be 'increase' or 'decrease'.");
+        }
+    }
 
 }
+
+
+
+
+

@@ -51,6 +51,8 @@ springdoc:
   default-produces-media-type: application/json
   default-consumes-media-type: application/json
 
+
+
 #logging:
 #  level:
 #    org.hibernate.SQL: DEBUG

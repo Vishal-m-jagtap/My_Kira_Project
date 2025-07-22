@@ -6,6 +6,8 @@ import com.tp.model.dto.UserDto;
 import com.tp.model.entities.User;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.multipart.MultipartResolver;
+import org.springframework.web.multipart.support.StandardServletMultipartResolver;
 
 @Configuration
 public class MapperConfig {
@@ -21,5 +23,10 @@ public class MapperConfig {
         typeMap.addMappings(mapper -> mapper.skip(User::setId));
 
         return modelMapper;
+    }
+
+    @Bean
+    public MultipartResolver multipartResolver() {
+        return new StandardServletMultipartResolver();
     }
 }

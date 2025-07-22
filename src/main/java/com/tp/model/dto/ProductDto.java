@@ -40,6 +40,7 @@ public class ProductDto {
     @DecimalMin(value = "0.0", message = "Rating must be at least 0.0")
     @DecimalMax(value = "5.0", message = "Rating cannot be more than 5.0")
     private Double rating;
-    @Size(min = 1000000, max = 1000000000, message = "Image size must be between 100 bytes and 1MB")
+
+//    @NotBlank(message = "Image size should be 10KB to 20KB")
     private byte[] image;
 }

@@ -2,6 +2,10 @@ package com.tp.service;
 
 import com.tp.model.entities.*;
 
+import com.tp.model.entities.Address;
+import com.tp.model.entities.Order;
+import com.tp.model.entities.OrderItem;
+
 import java.util.List;
 
 public interface EmailService {
@@ -12,4 +16,5 @@ public interface EmailService {
     void sendOrderPlacedMail(String email, String name, Order savedOrder, List<OrderItem> orderItems, Address address);
 
     //public void sendMail(String to, String subject, String body);
-    }
+}
+

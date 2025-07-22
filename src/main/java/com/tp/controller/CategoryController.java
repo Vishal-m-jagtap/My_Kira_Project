@@ -41,13 +41,14 @@ public class CategoryController {
         return ResponseEntity.status(HttpStatus.OK)
                 .body(new ResponseDto<>(HttpStatus.OK.value(), Constant.CATEGORY_DELETED_SUCCESS,null));
     }
+
+
     @PutMapping("/{name}")
     public ResponseEntity<ResponseDto<CategoryDto>> updateCategoryByName(@PathVariable String name, @Valid
-    @RequestBody CategoryDto updatedCategoryDto) {
+                @RequestBody CategoryDto updatedCategoryDto) {
         CategoryDto updatedCategory = categoryService.updateCategoryByName(name, updatedCategoryDto);
         return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.CATEGORY_UPDATED_SUCCESS, updatedCategory));
     }
-
 
 
 }

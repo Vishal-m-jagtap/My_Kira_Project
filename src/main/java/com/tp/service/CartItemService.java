@@ -5,4 +5,5 @@ import com.tp.model.dto.CartItemDto;
 
 public interface CartItemService {
     CartDto addItems(CartItemDto cartItemDto);
+    public String updateCartItemQuantity(int cartItemId, String action);
 }

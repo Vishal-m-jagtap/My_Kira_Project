@@ -1,5 +1,7 @@
 package com.tp.controller;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tp.constants.Constant;
 import com.tp.model.dto.*;
 import com.tp.repository.CategoryRepository;
@@ -14,11 +16,12 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.security.Principal;
 import java.util.List;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/product")
+@RequiredArgsConstructor
 public class ProductController {
     private final ProductService productService;
     private final ModelMapper modelMapper;
@@ -59,9 +62,6 @@ public ResponseEntity<ResponseDto> updateProduct(@RequestParam int id,@RequestBo
     ProductDto productDto1=productService.updateProduct(id,productUpdateDto);
     return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(HttpStatus.OK.value(),Constant.PRODUCT_UPDATED_SUCCESS,productDto1));
 }
-
-
-
     @PatchMapping(value = "/updateImage", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ResponseDto> updateProductImage(
             @RequestParam("id") int id,
@@ -77,6 +77,8 @@ public ResponseEntity<ResponseDto> updateProduct(@RequestParam int id,@RequestBo
                     .body(new ResponseDto(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Image upload failed", null));
         }
     }
+
+
     @GetMapping("/category/{name}")
     public ResponseEntity<ResponseDto<Page<ProductDto>>> getProductsByCategory(
             @PathVariable String name,
@@ -92,7 +94,6 @@ public ResponseEntity<ResponseDto> updateProduct(@RequestParam int id,@RequestBo
             @RequestParam(defaultValue = "10") int size) {
         Page<ProductDto> products = productService.findByName(name, page, size);
         return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.ALL_PRODUCT_FETCHED, products));
-
     }
     @DeleteMapping("/deleteProduct")
     public ResponseEntity<ResponseDto> deleteProductByName (@RequestParam String name){
@@ -106,10 +107,20 @@ public ResponseEntity<ResponseDto> updateProduct(@RequestParam int id,@RequestBo
     public List<BrandRatingDTO> getTopBrands(@RequestParam int categoryId) {
         return productService.getTopBrandsByCategory(categoryId);
     }
-
-
-}
-
-
-
-
+    @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<String> addProduct(
+            @RequestPart("product") String productJson,
+            @RequestPart("image") MultipartFile imageFile,
+            Principal principal
+    ) throws JsonProcessingException {
+        ProductDto productDto = new ObjectMapper().readValue(productJson, ProductDto.class);
+        // your logic
+        try {
+            productService.addProductWithImage(productDto, imageFile, principal);
+            return ResponseEntity.ok("Product added successfully");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Failed to add product: " + e.getMessage());
+        }
+    }
+    }

@@ -1,12 +1,11 @@
 package com.tp.service.serviceImpl;
 
+import com.tp.constants.Constant;
 import com.tp.constants.ExceptionConstant;
 import com.tp.exceptions.BadCredentials;
 import com.tp.exceptions.UserAlreadyExistException;
 import com.tp.exceptions.UserNotFoundException;
-import com.tp.model.dto.LoginRequestDto;
-import com.tp.model.dto.RegisterRequestDto;
-import com.tp.model.dto.UserDto;
+import com.tp.model.dto.*;
 import com.tp.model.entities.Cart;
 import com.tp.model.entities.User;
 import com.tp.model.enums.UserRole;
@@ -17,13 +16,17 @@ import com.tp.service.EmailService;
 import com.tp.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Optional;
 
@@ -39,6 +42,9 @@ public class UserServiceImpl implements UserService {
     private final JwtUtil jwtUtil;
     private final BCryptPasswordEncoder encoder;
 
+    @Value("${spring.mail.username}")
+    private String fromEmail;
+
     @Override
     public String login(LoginRequestDto loginRequestDto) {
         Optional<User> user = userRepository.findByEmail(loginRequestDto.getEmail());
@@ -52,25 +58,6 @@ public class UserServiceImpl implements UserService {
         throw new BadCredentials(ExceptionConstant.WRONG_PASSWORD);
     }
 
-
-
-    @Override
-    public UserDto registerUser(RegisterRequestDto requestDto) {
-        Optional<User> existingUser = userRepository.findByEmail(requestDto.getEmail());
-        if (existingUser.isPresent()) {
-            throw new UserAlreadyExistException("Email already exists");
-        }
-        User user = modelMapper.map(requestDto, User.class);
-        user.setPassword(encoder.encode(user.getPassword())); // <----- ENCODE HERE!
-        user.setStatus(UserStatus.INACTIVE);
-        user.setRole(UserRole.USER);
-        Cart cart = new Cart();
-        cart.setUser(user);
-        user.setCart(cart);
-        User savedUser = userRepository.save(user);
-        emailService.sendRegistrationEmail("noorainrsheikh@gmail.com",user.getEmail(), user.getName());
-        return modelMapper.map(savedUser, UserDto.class);
-    }
 
 
     @Override
@@ -126,7 +113,17 @@ public class UserServiceImpl implements UserService {
         return modelMapper.map(updatedUser, UserDto.class);
     }
 
+    @Override
+    public User getUserById(Integer userId) {
+        Optional<User> user = userRepository.findById(userId);
+        if(user.isEmpty())
+        {
+            new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
+        }
 
+        return user.orElse(null);
+
+    }
     @Override
     @PreAuthorize("hasRole('ADMIN')")
     public Page<UserDto> getAllUsers(int pageNumber, int pageSize) {
@@ -143,16 +140,72 @@ public class UserServiceImpl implements UserService {
         return modelMapper.map(user, UserDto.class);
     }
 
-    @Override
-    public User getUserById(Integer userId) {
-            Optional<User> user = userRepository.findById(userId);
-            if(user.isEmpty())
-            {
-                new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
-            }
+    public User getUserById(int id) {
+        Optional<User> user = userRepository.findById(id);
+        if(user.isEmpty())
+        {
+            new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
+        }
 
-            return user.orElse(null);
+        return user.orElse(null);
 
     }
+
+    @Override
+    public UserDto registerUser(RegisterRequestDto requestDto) {
+        Optional<User> existingUser = userRepository.findByEmail(requestDto.getEmail());
+        if (existingUser.isPresent()) {
+            throw new UserAlreadyExistException(ExceptionConstant.USER_ALREADY_EXIST);
+        }
+
+        // Map DTO to entity
+        User user = modelMapper.map(requestDto, User.class);
+        user.setStatus(UserStatus.INACTIVE);
+        user.setRole(UserRole.USER);
+
+        // Create and assign cart
+        Cart cart = new Cart();
+        cart.setUser(user);
+        user.setCart(cart);
+//        user.setRole(user.getRole());
+
+        // Save user (and cascade saves cart if mapped)
+        User savedUser = userRepository.save(user);
+
+        emailService.sendRegistrationEmail(fromEmail,user.getEmail(), user.getName());
+        System.out.println("Mail Sent Successfully.....");
+
+        // Map back to UserDto for response
+        UserDto userDto = modelMapper.map(savedUser, UserDto.class);
+        return userDto;
+    }
+
+
+    @Override
+    public ResponseEntity<ResponseDto<UserResponseDto>> uploadProfileImageByEmail(String email, MultipartFile imageFile) {
+        Optional<User> optionalUser = userRepository.findByEmail(email);
+
+        if (optionalUser.isEmpty()) {
+            return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), ExceptionConstant.USER_NOT_FOUND_BY_EMAIL, null));
+        }
+
+        try {
+            User user = optionalUser.get();
+            user.setImage(imageFile.getBytes());
+            userRepository.save(user);
+
+            UserResponseDto userResponseDto = new UserResponseDto(
+                    user.getName(),
+                    user.getEmail(),
+                    user.getMobileNumber(),
+                    user.getImage()
+            );
+            return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.USER_PROFILE_UPDATE ,userResponseDto));
+
+        } catch (Exception e) {
+            return ResponseEntity.ok(new ResponseDto<>(HttpStatus.INTERNAL_SERVER_ERROR.value(), ExceptionConstant.PROFILE_UPLOAD_FAIL, null));
+        }
+    }
+
 
 }

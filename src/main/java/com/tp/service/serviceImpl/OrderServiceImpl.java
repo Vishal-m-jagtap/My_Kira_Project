@@ -36,99 +36,99 @@ public class OrderServiceImpl implements OrderService {
     private final CartItemRepository cartItemRepository;
     private final AddressRepository addressRepository;
 
-@Override
-public OrderResponseDto createOrder(OrderDto orderDto) {
-    Optional<User> userOptional = userRepository.findById(orderDto.getUserId());
-    if (userOptional.isEmpty()) {
-        throw new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
-    }
-    User user = userOptional.get();
-    Cart cart = user.getCart();
-    Optional<Address> addressOptional=addressRepository.findById(orderDto.getOrderId());
-    if (!addressOptional.isPresent()){
-        throw new AddressIsNotPresent(ExceptionConstant.ADDRESS_IS_NOT_PRESENT);
-    }
-
-    List<CartItem> cartItemList = new ArrayList<>(cart.getCartItems());
-
-    if (cartItemList.isEmpty()) {
-        throw new CartIsEmpty(ExceptionConstant.CART_IS_EMPTY);
-    }
-
-    double totalPrice = 0.0;
-
-    for (CartItem item : cartItemList) {
-        Product product = item.getProduct();
-        int quantity = item.getQuantity();
-
-        if (quantity > product.getMaxPurchaseQuantity()) {
-            throw new CanNotPurchaseMoreThenMaxQuantity(
-                    "Cannot purchase more than " + product.getMaxPurchaseQuantity() +
-                            " units of product: " + product.getName());
+    @Override
+    public OrderResponseDto createOrder(OrderDto orderDto) {
+        Optional<User> userOptional = userRepository.findById(orderDto.getUserId());
+        if (userOptional.isEmpty()) {
+            throw new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
         }
-        Inventory inventory = product.getInventory();
-        if (inventory.getAvailableStock() < quantity) {
-            throw new ProductIsOutOfStock(product.getName() + " " + ExceptionConstant.PRODUCT_IS_OUTOFSTOCK);
+        User user = userOptional.get();
+        Cart cart = user.getCart();
+        Optional<Address> addressOptional=addressRepository.findById(orderDto.getOrderId());
+        if (!addressOptional.isPresent()){
+            throw new AddressIsNotPresent(ExceptionConstant.ADDRESS_IS_NOT_PRESENT);
         }
-        inventory.setAvailableStock(inventory.getAvailableStock() - quantity);
-        inventory.setReservedStock(inventory.getReservedStock() + quantity);
-        inventoryRepository.save(inventory);
 
-        totalPrice += (product.getPrice() - product.getDiscount()) * quantity;
+        List<CartItem> cartItemList = new ArrayList<>(cart.getCartItems());
+
+        if (cartItemList.isEmpty()) {
+            throw new CartIsEmpty(ExceptionConstant.CART_IS_EMPTY);
+        }
+
+        double totalPrice = 0.0;
+
+        for (CartItem item : cartItemList) {
+            Product product = item.getProduct();
+            int quantity = item.getQuantity();
+
+            if (quantity > product.getMaxPurchaseQuantity()) {
+                throw new CanNotPurchaseMoreThenMaxQuantity(
+                        "Cannot purchase more than " + product.getMaxPurchaseQuantity() +
+                                " units of product: " + product.getName());
+            }
+            Inventory inventory = product.getInventory();
+            if (inventory.getAvailableStock() < quantity) {
+                throw new ProductIsOutOfStock(product.getName() + " " + ExceptionConstant.PRODUCT_IS_OUTOFSTOCK);
+            }
+            inventory.setAvailableStock(inventory.getAvailableStock() - quantity);
+            inventory.setReservedStock(inventory.getReservedStock() + quantity);
+            inventoryRepository.save(inventory);
+
+            totalPrice += (product.getPrice() - product.getDiscount()) * quantity;
+        }
+        Address address=addressOptional.get();
+        Order order = new Order();
+        order.setUser(user);
+        order.setTotalAmount(totalPrice);
+        order.setAddress(address);
+        order.setStatus(OrderStatus.PENDING);
+
+        List<OrderItem> orderItemList = new ArrayList<>();
+        for (CartItem cartItem : cartItemList) {
+            OrderItem orderItem = new OrderItem();
+            orderItem.setOrder(order);
+            orderItem.setProduct(cartItem.getProduct());
+            orderItem.setQuantity(cartItem.getQuantity());
+            orderItemList.add(orderItem);
+        }
+        order.setOrderItems(orderItemList);
+        Order savedOrder = orderRepository.save(order);
+
+        List<OrderItemDto> orderItemDtos = savedOrder.getOrderItems().stream()
+                .map(orderItem -> {
+                    OrderItemDto dto = new OrderItemDto();
+                    dto.setId(orderItem.getId());
+                    dto.setOrderId(savedOrder.getId());
+                    dto.setProductId(orderItem.getProduct().getId());
+                    dto.setProductName(orderItem.getProduct().getName());
+                    dto.setQuantity(orderItem.getQuantity());
+                    return dto;
+                })
+                .collect(Collectors.toList());
+
+
+        cartItemRepository.deleteByCart(cart);
+        cart.getCartItems().clear();
+        cartRepository.save(cart);
+
+        emailService.sendOrderPlacedMail(
+                user.getEmail(),
+                user.getName(),
+                savedOrder,
+                savedOrder.getOrderItems(),
+                savedOrder.getAddress()
+        );
+        return new OrderResponseDto(
+                savedOrder.getId(),
+                user.getId(),
+                savedOrder.getStatus(),
+                totalPrice,
+                savedOrder.getPurchaseDate(),
+                null,
+                orderItemDtos
+
+        );
     }
-    Address address=addressOptional.get();
-    Order order = new Order();
-    order.setUser(user);
-    order.setTotalAmount(totalPrice);
-    order.setAddress(address);
-    order.setStatus(OrderStatus.PENDING);
-
-    List<OrderItem> orderItemList = new ArrayList<>();
-    for (CartItem cartItem : cartItemList) {
-        OrderItem orderItem = new OrderItem();
-        orderItem.setOrder(order);
-        orderItem.setProduct(cartItem.getProduct());
-        orderItem.setQuantity(cartItem.getQuantity());
-        orderItemList.add(orderItem);
-    }
-    order.setOrderItems(orderItemList);
-    Order savedOrder = orderRepository.save(order);
-
-    List<OrderItemDto> orderItemDtos = savedOrder.getOrderItems().stream()
-            .map(orderItem -> {
-                OrderItemDto dto = new OrderItemDto();
-                dto.setId(orderItem.getId());
-                dto.setOrderId(savedOrder.getId());
-                dto.setProductId(orderItem.getProduct().getId());
-                dto.setProductName(orderItem.getProduct().getName());
-                dto.setQuantity(orderItem.getQuantity());
-                return dto;
-            })
-            .collect(Collectors.toList());
-
-
-    cartItemRepository.deleteByCart(cart);
-    cart.getCartItems().clear();
-    cartRepository.save(cart);
-
-    emailService.sendOrderPlacedMail(
-            user.getEmail(),
-            user.getName(),
-            savedOrder,
-            savedOrder.getOrderItems(),
-            savedOrder.getAddress()
-    );
-    return new OrderResponseDto(
-            savedOrder.getId(),
-            user.getId(),
-            savedOrder.getStatus(),
-            totalPrice,
-            savedOrder.getPurchaseDate(),
-            null,
-            orderItemDtos
-
-    );
-}
 
 
     @Override
