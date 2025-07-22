@@ -26,4 +26,11 @@ public class Constant {
     public static final String AVAILABLE_STOCK_FETCHED_SUCCESSFULLY="Available Stock Fetched Successfully";
     public static final String STOCK_FETCHED_SUCCESSFULLY="Stock Fetched Successfully";
     public static final String ORDER_FETCHED_SUCCESSFULLY="Order Fetched Successfully";
+
+    public static final String ALL_BRANDS_FETCHED_SUCCESS="All Brand Fetched Successfully";
+    public static final String ALL_PRODUCTS_FETCHED_SUCCESS="All Products Fetched Successfully";
+    public static final String PRODUCT_UPDATED_SUCCESS="Product Updated Successfully";
+    public static final String PRODUCT_IMAGE_UPDATED_SUCCESS="Product Image Updated Successfully";
+    public static final String YOUR_ORDER_CREATED_SUCCESS="Your Order Created Successfully";
+    public static final String ORDER_STATUS_UPDATED_SUCCESS="Order Status Updated Successfully";
 }
