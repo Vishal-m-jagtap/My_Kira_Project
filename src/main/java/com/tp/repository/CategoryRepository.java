@@ -10,7 +10,7 @@ import java.util.Optional;
 public interface CategoryRepository extends JpaRepository<Category,Integer> {
 
     Category findCategoryByName(String name);
-    Optional<Category> findByName(String name);
+//    Optional<Category> findByName(String name);
 
 //    Page<Category> findByCategoryName(String name, Pageable pageable);
 
