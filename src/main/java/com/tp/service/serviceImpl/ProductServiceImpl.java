@@ -14,16 +14,12 @@ import com.tp.service.CategoryService;
 import com.tp.constants.ExceptionConstant;
 import com.tp.exceptions.CategoryNotFoundException;
 import com.tp.exceptions.ProductNotFoundException;
-import com.tp.model.dto.ProductDto;
-import com.tp.model.entities.Category;
-import com.tp.model.entities.Product;
-import com.tp.repository.CategoryRepository;
-import com.tp.repository.ProductRepository;
+
 import com.tp.service.ProductService;
 import lombok.AllArgsConstructor;
 import org.modelmapper.ModelMapper;
 import lombok.RequiredArgsConstructor;
-import org.modelmapper.ModelMapper;
+
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
