@@ -1,5 +1,7 @@
 package com.tp.config;
 
+import com.tp.model.dto.OrderDto;
+import com.tp.model.entities.Order;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeMap;
 import com.tp.model.dto.UserDto;
@@ -16,7 +18,6 @@ public class MapperConfig {
 
         modelMapper.getConfiguration().setSkipNullEnabled(true);
 
-        // ✅ Skip setting the ID
         TypeMap<UserDto, User> typeMap = modelMapper.createTypeMap(UserDto.class, User.class);
         typeMap.addMappings(mapper -> mapper.skip(User::setId));
 

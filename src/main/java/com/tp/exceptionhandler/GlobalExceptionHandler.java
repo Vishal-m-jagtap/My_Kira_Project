@@ -1,16 +1,12 @@
 package com.tp.exceptionhandler;
 
 
-import com.tp.exceptions.BadCredentials;
-import com.tp.exceptions.CategoryNotFoundException;
-import com.tp.exceptions.ProductNotFoundException;
-import com.tp.exceptions.UserNotFoundException;
+import com.tp.exceptions.*;
 import com.tp.model.dto.ErrorResponseDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 
 import java.time.LocalDateTime;
@@ -39,6 +35,7 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
     }
+
     @ExceptionHandler(BadCredentials.class)
     public ResponseEntity<ErrorResponseDto>badCredentials(BadCredentials badCredentials, WebRequest webRequest){
         ErrorResponseDto errorResponseDto=new ErrorResponseDto(
@@ -49,6 +46,7 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponseDto);
     }
+
     @ExceptionHandler(ProductNotFoundException.class)
     public ResponseEntity<ErrorResponseDto>productNotFoundException(ProductNotFoundException productNotFoundException, WebRequest webRequest){
         ErrorResponseDto errorResponseDto=new ErrorResponseDto(
@@ -59,4 +57,82 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
     }
+
+    @ExceptionHandler(CartIsEmpty.class)
+    public ResponseEntity<ErrorResponseDto>cartIsEmpty(CartIsEmpty cartIsEmpty, WebRequest webRequest){
+        ErrorResponseDto errorResponseDto=new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.NO_CONTENT,
+                cartIsEmpty.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(AddressNotFoundException.class)
+    public ResponseEntity<ErrorResponseDto>addressNotFoundException(AddressNotFoundException addressNotFoundException, WebRequest webRequest){
+        ErrorResponseDto errorResponseDto=new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.NOT_FOUND,
+                addressNotFoundException.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(CartItemNotFound.class)
+    public ResponseEntity<ErrorResponseDto>cartItemNotFound(CartItemNotFound cartItemNotFound, WebRequest webRequest){
+        ErrorResponseDto errorResponseDto=new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.NOT_FOUND,
+                cartItemNotFound.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(ReviewNotAllowedException.class)
+    public ResponseEntity<ErrorResponseDto>reviewNotAllowedException(ReviewNotAllowedException reviewNotAllowedException, WebRequest webRequest){
+        ErrorResponseDto errorResponseDto=new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.NOT_ACCEPTABLE,
+                reviewNotAllowedException.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(ReviewNotFoundException .class)
+    public ResponseEntity<ErrorResponseDto>reviewNotFoundException(ReviewNotFoundException reviewNotFoundException, WebRequest webRequest){
+        ErrorResponseDto errorResponseDto=new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.NOT_FOUND,
+                reviewNotFoundException.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(StockNotAvailable .class)
+    public ResponseEntity<ErrorResponseDto>StockNotAvailable(StockNotAvailable stockNotAvailable, WebRequest webRequest){
+        ErrorResponseDto errorResponseDto=new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.NOT_FOUND,
+                stockNotAvailable.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(OrderNotAvailable .class)
+    public ResponseEntity<ErrorResponseDto>OrderNotAvailable(OrderNotAvailable orderNotAvailable, WebRequest webRequest){
+        ErrorResponseDto errorResponseDto=new ErrorResponseDto(
+                webRequest.getDescription(false),
+                HttpStatus.NO_CONTENT,
+                orderNotAvailable.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(errorResponseDto);
+    }
+
 }

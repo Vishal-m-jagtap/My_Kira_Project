@@ -24,10 +24,6 @@ public class CategoryController {
         CategoryDto categoryDto1=categoryService.createCategory(categoryDto);
         return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(HttpStatus.OK.value(), Constant.CATEGORY_CREATED_SUCCESS,categoryDto1));
     }
-//    @GetMapping("/getBrandsByCategory")
-//    public ResponseEntity<ResponseDto>getBrandsByCategory(@RequestParam String name){
-//        List<String>
-//    }
 
     @DeleteMapping("/deleteCategory")
     public ResponseEntity<ResponseDto> deleteCategoryByName(@RequestParam String name){

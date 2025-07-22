@@ -4,8 +4,7 @@ import com.tp.model.baseEntities.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
-
-import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Data
@@ -26,5 +25,10 @@ public class Review extends BaseEntity {
 
     private int rating;
     private String comment;
+
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(name = "review_image_paths", joinColumns = @JoinColumn(name = "review_id"))
+    @Column(name = "image_path")
+    private List<String> imagePaths;
 
 }

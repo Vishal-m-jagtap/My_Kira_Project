@@ -1,0 +1,44 @@
+package com.tp.controller;
+
+import com.tp.constants.Constant;
+import com.tp.model.dto.ResponseDto;
+import com.tp.model.dto.ReviewDto;
+import com.tp.model.dto.ReviewResponseDto;
+import com.tp.model.entities.Review;
+import com.tp.service.ReviewService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.util.List;
+
+@RestController
+@RequestMapping("/review")
+@RequiredArgsConstructor
+public class ReviewController {
+
+    private final ReviewService reviewService;
+    @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<?> addReviewWithImages(
+            @RequestPart("reviewDto") ReviewDto reviewDto,
+            @RequestPart("images") List<MultipartFile> images) throws IOException {
+
+        ReviewResponseDto responseDto = reviewService.addReview(reviewDto, images);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ResponseDto<>(HttpStatus.OK.value(), Constant.REVIEW_ADDED_SUCCESSFULLY, responseDto));
+    }
+
+    @DeleteMapping("/delete/{userId}/{productId}")
+    public ResponseEntity<String> deleteReview(
+            @PathVariable Integer userId,
+            @PathVariable Integer productId) {
+
+        reviewService.deleteReviewByUserIdAndProductId(userId, productId);
+        return new ResponseEntity<>("Review deleted successfully", HttpStatus.OK);
+    }
+}
+

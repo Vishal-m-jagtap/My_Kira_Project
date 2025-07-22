@@ -1,0 +1,15 @@
+package com.tp.repository;
+
+import com.tp.model.entities.Review;
+import jakarta.transaction.Transactional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.web.multipart.MultipartFile;
+
+public interface ReviewRepository extends JpaRepository<Review, Integer> {
+
+    @Transactional
+    void deleteByUserIdAndProductId(Integer userId, Integer productId);
+
+    boolean existsByUserIdAndProductId(Integer userId, Integer productId);
+
+}

@@ -12,4 +12,13 @@ public class Constant {
     public static final String CATEGORY_UPDATED_SUCCESS="Category Updated Successfully";
     public static final String PRODUCT_DELETED_SUCCESS="Product Deleted Successfully";
     public static final String ALL_PRODUCT_FETCHED="All Product Fetched Successfully";
+    public static final String CART_FETCHED_SUCCESSFULLY = "Cart fetched successfully";
+    public static final String ADDRESS_FETCHED_SUCCESSFULLY = "Address fetched successfully";
+    public static final String ADDRESS_UPDATED_SUCCESSFULLY = "Address Updated successfully";
+    public static final String CART_ITEM_DELETED_SUCCESSFULLY="Cart Item Deleted Successfully";
+    public static final String REVIEW_ADDED_SUCCESSFULLY="Review Added Successfully";
+    public static final String REVIEW_DELETED_SUCCESSFULLY="Review Deleted Successfully";
+    public static final String AVAILABLE_STOCK_FETCHED_SUCCESSFULLY="Available Stock Fetched Successfully";
+    public static final String STOCK_FETCHED_SUCCESSFULLY="Stock Fetched Successfully";
+    public static final String ORDER_FETCHED_SUCCESSFULLY="Order Fetched Successfully";
 }
