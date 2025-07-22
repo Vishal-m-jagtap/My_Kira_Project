@@ -40,6 +40,7 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService {
+
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
     private final ModelMapper modelMapper;
@@ -77,9 +78,6 @@ public class ProductServiceImpl implements ProductService {
         }
         productRepository.delete(product.get());
     }
-
-
-
 
 
     @Override

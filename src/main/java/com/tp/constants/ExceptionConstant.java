@@ -17,6 +17,7 @@ public class ExceptionConstant {
     public final static String ADDRESS_NOT_FOUND="Address Not Found";
     public final static String CART_ITEM_NOT_FOUND="Cart Item Not Found";
 
+    public final static String CART_NOT_FOUND="Cart not found";
     public final static String STOCK_NOT_AVAILABLE="Stock Not Available";
     public final static String ORDER_NOT_AVAILABLE="Order Not Available";
 }

@@ -13,6 +13,7 @@ public class Constant {
     public static final String PRODUCT_DELETED_SUCCESS="Product Deleted Successfully";
     public static final String ALL_PRODUCT_FETCHED="All Product Fetched Successfully";
 
+    public static final String UPDATE_QUANTITY_SUCCESS="Quantity of item updated successfully";
     public static final String REVIEWS_FETCHED_SUCCESSFULLY = "Reviews fetched successfully.";
     public static final String REVIEW_UPDATED_SUCCESSFULLY = "Review updated successfully.";
 
