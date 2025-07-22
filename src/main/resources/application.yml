@@ -34,6 +34,11 @@ spring:
       max-file-size: 25MB
       max-request-size: 25MB
 
+review:
+  images:
+    path: uploads/reviews
+
+
 #  jackson:
 #    serialization:
 #      write-dates-as-timestamps: false

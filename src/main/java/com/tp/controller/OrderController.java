@@ -34,5 +34,5 @@ public class OrderController {
         return ResponseEntity.status(HttpStatus.OK)
                 .body(new ResponseDto(HttpStatus.OK.value(), Constant.ORDER_CANCELLED_SUCCESS, orderResponseDto));
     }
-    }
+}
 

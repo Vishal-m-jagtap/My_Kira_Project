@@ -26,11 +26,45 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @Transactional
 public class AddressServiceImpl implements AddressService {
-
     private final AddressRepository addressRepository;
     private final UserRepository userRepository;
     private final ModelMapper modelMapper;
 
+
+    public AddressDto getAddressByUserId(int userId) {
+        Address address = addressRepository.findAddressByUserId(userId);
+        if (address == null) {
+            throw new AddressNotFoundException(ExceptionConstant.ADDRESS_NOT_FOUND);
+        }
+        return modelMapper.map(address,AddressDto.class);
+}
+    @Override
+    public AddressDto updateAddressByUserId(int userId, AddressDto addressDto) {
+        Optional<User> user = userRepository.findById(userId);
+        if (user.isEmpty()) {
+            throw new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
+        }
+
+        Address address = addressRepository.findByUserId(userId);
+        if (address == null) {
+            throw new AddressNotFoundException(ExceptionConstant.ADDRESS_NOT_FOUND);
+        }
+
+        address.setName(addressDto.getName());
+        address.setMobileNumber(addressDto.getMobileNumber());
+        address.setFlatNumber(addressDto.getFlatNumber());
+        address.setBuilding(addressDto.getBuilding());
+        address.setApartment(addressDto.getApartment());
+        address.setArea(addressDto.getArea());
+        address.setLandmark(addressDto.getLandmark());
+        address.setCity(addressDto.getCity());
+        address.setState(addressDto.getState());
+        address.setCountry(addressDto.getCountry());
+        address.setPinCode(addressDto.getPinCode());
+
+        Address updated = addressRepository.save(address);
+        return modelMapper.map(updated, AddressDto.class);
+    }
     @Override
     public List<AddressDto> getAllAddresses(String email) {
         User user=userRepository.findUserByEmail(email);
@@ -101,3 +135,4 @@ public class AddressServiceImpl implements AddressService {
     }
 
 }
+

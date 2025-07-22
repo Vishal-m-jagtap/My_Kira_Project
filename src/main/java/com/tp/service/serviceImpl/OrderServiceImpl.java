@@ -239,7 +239,7 @@ public class OrderServiceImpl implements OrderService {
 
         orderRepository.save(order);
 
-        // Notification
+
         emailService.sendOrderCancelledMail(user.getEmail(), user.getName(), orderItemList);
 
         return new OrderResponseDto(
@@ -248,7 +248,7 @@ public class OrderServiceImpl implements OrderService {
                 order.getStatus(),
                 order.getTotalAmount(),
                 order.getPurchaseDate(),
-                null, // deliveredDate is not set
+                null,
                 orderItemDtos
         );
     }

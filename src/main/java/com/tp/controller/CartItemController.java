@@ -27,4 +27,12 @@ public class CartItemController {
         String message = cartItemService.updateCartItemQuantity(cartItemId, action);
         return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.UPDATE_QUANTITY_SUCCESS, message));
     }
+    @DeleteMapping("/delete/{userId}/{productId}")
+    public ResponseEntity<ResponseDto<String>> deleteCartItemByProductId(
+            @PathVariable int userId,
+            @PathVariable int productId) {
+        cartItemService.deleteCartItemByProductId(userId, productId);
+        return ResponseEntity.ok(new ResponseDto<>
+                (HttpStatus.OK.value(), Constant.CART_ITEM_DELETED_SUCCESSFULLY, null));
+    }
 }

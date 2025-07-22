@@ -2,6 +2,7 @@ package com.tp.service.serviceImpl;
 
 import com.tp.constants.ExceptionConstant;
 import com.tp.exceptions.ProductsNotAvailable;
+import com.tp.exceptions.StockNotAvailable;
 import com.tp.model.dto.InventoryDto;
 import com.tp.model.dto.StockResponseDto;
 import com.tp.model.entities.Inventory;
@@ -25,23 +26,26 @@ public class InventoryServiceImpl implements InventoryService {
 
     @Override
     public List<InventoryDto> getReserveStock() {
-        List<Inventory>inventories=inventoryRepository.findReserveStock();
+        List<Inventory> inventories = inventoryRepository.findReserveStock();
         return inventories.stream().
-                map(inventory -> modelMapper.map(inventory,InventoryDto.class)).
+                map(inventory -> modelMapper.map(inventory, InventoryDto.class)).
                 collect(Collectors.toList());
     }
+
     public int getQuantityOfProductById(int productId) {
         return inventoryRepository.findAvailableStockByProduct_Id(productId);
     }
+
+
     @Override
     public InventoryDto addStock(int productId, int stock) {
-        Inventory inventory=inventoryRepository.findByProductId(productId);
-        if (inventory==null){
+        Inventory inventory = inventoryRepository.findByProductId(productId);
+        if (inventory == null) {
             throw new ProductsNotAvailable(ExceptionConstant.PRODUCTS_NOT_AVAILABLE);
         }
-        inventory.setAvailableStock(inventory.getAvailableStock()+stock);
-        Inventory inventory1= inventoryRepository.save(inventory);
-        return modelMapper.map(inventory1,InventoryDto.class);
+        inventory.setAvailableStock(inventory.getAvailableStock() + stock);
+        Inventory inventory1 = inventoryRepository.save(inventory);
+        return modelMapper.map(inventory1, InventoryDto.class);
     }
 
     public int getInventoryByProductId(int productId) {
@@ -61,5 +65,11 @@ public class InventoryServiceImpl implements InventoryService {
         }
 
         return stockResponseList;
+    }
+    @Override
+    public InventoryDto getStockByProductName(String productName) {
+        Inventory inventory = inventoryRepository.findByProductNameIgnoreCase(productName)
+                .orElseThrow(() -> new StockNotAvailable(ExceptionConstant.STOCK_NOT_AVAILABLE));
+        return modelMapper.map(inventory, InventoryDto.class);
     }
 }

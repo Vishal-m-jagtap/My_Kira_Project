@@ -106,10 +106,15 @@ public class CartItemServiceImpl implements CartItemService {
             throw new IllegalArgumentException("Invalid action: " + action + ". Must be 'increase' or 'decrease'.");
         }
     }
+    @Override
+    public void deleteCartItemByProductId(int userId, int productId) {
+        Cart cart = cartRepository.findByUserId(userId).orElse(null);
+        if (cart == null) {
+            throw new CartItemNotFound(ExceptionConstant.CART_ITEM_NOT_FOUND);
+        }
+        cartItemRepository.deleteByCartIdAndProductId(cart.getId(), productId);
+    }
 
 }
-
-
-
 
 

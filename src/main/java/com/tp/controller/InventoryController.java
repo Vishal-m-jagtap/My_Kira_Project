@@ -46,4 +46,12 @@ public class InventoryController {
         List<StockResponseDto> stockList = inventoryService.getAllStocks();
         return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.GET_ALL_STOCK_SUCCESS, stockList));
     }
+    @GetMapping("/stock")
+    public ResponseEntity<InventoryDto> getStockByProductName(@RequestParam String productName) {
+        InventoryDto inventoryDto = inventoryService.getStockByProductName(productName);
+        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.STOCK_FETCHED_SUCCESSFULLY,inventoryDto).getData());
+    }
+
+
+
 }

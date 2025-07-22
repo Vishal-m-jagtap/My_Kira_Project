@@ -36,6 +36,10 @@ public class ExceptionConstant {
     public final static String STOCK_NOT_AVAILABLE="Stock Not Available";
     public final static String ORDER_NOT_AVAILABLE="Order Not Available";
 
+
+
+
+
     public static final String USER_NOT_FOUND_BY_EMAIL="User not found with this email";
 
 

@@ -78,7 +78,6 @@ public ResponseEntity<ResponseDto> updateProduct(@RequestParam int id,@RequestBo
         }
     }
 
-
     @GetMapping("/category/{name}")
     public ResponseEntity<ResponseDto<Page<ProductDto>>> getProductsByCategory(
             @PathVariable String name,

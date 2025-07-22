@@ -9,5 +9,8 @@ import java.util.Optional;
 public interface AddressRepository extends JpaRepository<Address,Integer> {
     List<Address> findAllByUserEmail(String email);
 
+    Address findByUserId(int userId);
+    Address findAddressByUserId(int userId);
     Optional<Address> findByIdAndUserId(int addressId, int userId);
+
 }

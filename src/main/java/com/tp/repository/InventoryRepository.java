@@ -13,7 +13,17 @@ public interface InventoryRepository extends JpaRepository<Inventory,Integer> {
     List<Inventory> findReserveStock();
 
     Inventory findByProductId(int productId);
+
+    Optional<Inventory> findByProductNameIgnoreCase(String productName);
+
     @Query("SELECT i.availableStock FROM Inventory i WHERE i.product.id = :productId")
     int findAvailableStockByProduct_Id(int productId);
+
+//    @Query("SELECT i FROM Inventory i WHERE i.product.id = :productId")
+//    Optional<Inventory> findByProduct_Id(int productId);
+
+
+//    @Query("SELECT i.availableStock FROM Inventory i WHERE i.product.id = :productId")
+//    Inventory findByProductId(@Param("productId") int productId);
 
 }

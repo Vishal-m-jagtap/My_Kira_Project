@@ -20,8 +20,6 @@ public abstract class OrderBaseEntity {
 
     @PrePersist
     protected void onOrderCreate() {
-        this.purchaseDate = LocalDateTime.now(); // set when order is placed
+        this.purchaseDate = LocalDateTime.now();
     }
-
-    // deliveredDate will be set manually when order is delivered
 }

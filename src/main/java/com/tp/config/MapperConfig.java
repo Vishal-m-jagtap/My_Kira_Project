@@ -1,5 +1,7 @@
 package com.tp.config;
 
+import com.tp.model.dto.OrderDto;
+import com.tp.model.entities.Order;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeMap;
 import com.tp.model.dto.UserDto;
