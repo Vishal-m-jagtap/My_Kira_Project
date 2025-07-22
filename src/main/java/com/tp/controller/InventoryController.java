@@ -1,5 +1,6 @@
 package com.tp.controller;
 
+import com.tp.constants.Constant;
 import com.tp.model.dto.ResponseDto;
 import com.tp.model.dto.StockResponseDto;
 import com.tp.model.entities.Inventory;
@@ -22,14 +23,14 @@ public class InventoryController {
 
     @GetMapping("/quantityById/{productId}")
     public ResponseEntity<ResponseDto<Integer>> getProductQuantityById(@PathVariable int productId) {
-        int stock = inventoryService.getInventoryByProductId(productId);
-        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), "You can buy product!", stock));
+        int stock = inventoryService.getQuantityOfProductById(productId);
+        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.GET_PRODUCT_QUANTITY_SUCCESS, stock));
     }
 
     @GetMapping("/allStocks")
-    public ResponseEntity<List<StockResponseDto>> getAllStocks() {
+    public ResponseEntity<ResponseDto<List<StockResponseDto>>> getAllStocks() {
         List<StockResponseDto> stockList = inventoryService.getAllStocks();
-        return ResponseEntity.ok(stockList);
+        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.GET_ALL_STOCK_SUCCESS, stockList));
     }
 
 //    @PutMapping("/updateQuantity/{productId}")

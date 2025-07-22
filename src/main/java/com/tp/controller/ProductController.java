@@ -27,6 +27,23 @@ public class ProductController {
     private final ProductService productService;
 
 
+    @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<String> addProduct(
+            @RequestPart("product") String productJson,
+            @RequestPart("image") MultipartFile imageFile,
+            Principal principal
+    ) throws JsonProcessingException {
+        ProductDto productDto = new ObjectMapper().readValue(productJson, ProductDto.class);
+        // your logic
+        try {
+            productService.addProductWithImage(productDto, imageFile, principal);
+            return ResponseEntity.ok("Product added successfully");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Failed to add product: " + e.getMessage());
+        }
+
+    }
 
 //    @PostMapping("/add")
 //    public ResponseEntity<ResponseDto<ProductDto>> addProduct(@RequestBody @Valid ProductDto productDto, @RequestParam String email) {
@@ -60,6 +77,10 @@ public class ProductController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
 
+        Page<ProductDto> products = productService.findByName(name, page, size);
+        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.ALL_PRODUCT_FETCHED, products));
+
+    }
 //    @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 //    public ResponseEntity<String> addProduct(
 //            @RequestPart("product") ProductDto productDto,
@@ -74,24 +95,8 @@ public class ProductController {
 //        }
 //    }
 
-    @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<String> addProduct(
-            @RequestPart("product") String productJson,
-            @RequestPart("image") MultipartFile imageFile,
-            Principal principal
-    ) throws JsonProcessingException {
-        ProductDto productDto = new ObjectMapper().readValue(productJson, ProductDto.class);
-        // your logic
-        try {
-            productService.addProductWithImage(productDto, imageFile, principal);
-            return ResponseEntity.ok("Product added successfully");
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Failed to add product: " + e.getMessage());
-        }
-        Page<ProductDto> products = productService.findByName(name, page, size);
-        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.ALL_PRODUCT_FETCHED, products));
-    }
+//
+
 
     @DeleteMapping("/deleteProduct")
     public ResponseEntity<ResponseDto> deleteProductByName(@RequestParam String name){

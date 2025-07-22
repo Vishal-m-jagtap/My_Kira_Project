@@ -1,17 +1,14 @@
 package com.tp.controller;
 
 import com.tp.constants.Constant;
-import com.tp.model.dto.LoginRequestDto;
-import com.tp.model.dto.RegisterRequestDto;
-import com.tp.model.dto.ResponseDto;
-import com.tp.model.dto.UserDto;
+import com.tp.model.dto.*;
 import com.tp.service.UserService;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -22,9 +19,16 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping("/register")
-    public ResponseEntity<ResponseDto<UserDto>> register(@Valid @RequestBody RegisterRequestDto requestDto) {
+    public ResponseEntity<ResponseDto<UserDto>> register(@RequestBody RegisterRequestDto requestDto) {
         UserDto userDto = userService.registerUser(requestDto);
-        return ResponseEntity.ok(new ResponseDto<>(200, "Login successful", userDto));
+        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.USER_REGISTER_SUCCESS, userDto));
+    }
+
+    @PostMapping("/uploadProfileImage")
+    public ResponseEntity<ResponseDto<UserResponseDto>> uploadProfileImage(
+            @RequestParam("email") String email,
+            @RequestParam("image") MultipartFile imageFile) {
+        return userService.uploadProfileImageByEmail(email, imageFile);
     }
 
     @PostMapping("/login")

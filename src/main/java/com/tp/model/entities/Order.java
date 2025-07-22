@@ -28,4 +28,8 @@ public class Order extends OrderBaseEntity {
 
     private double totalAmount;
 
+    @ManyToOne
+    @JoinColumn(name = "address_id")
+    private Address address;
+
 }

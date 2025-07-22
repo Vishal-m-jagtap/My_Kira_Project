@@ -8,6 +8,7 @@ import com.tp.service.InventoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -17,21 +18,23 @@ public class InventoryServiceImpl implements InventoryService {
 
     private final InventoryRepository inventoryRepository;
 
-    public int getInventoryByProductId(int productId) {
+    public int getQuantityOfProductById(int productId) {
        return inventoryRepository.findAvailableStockByProduct_Id(productId);
     }
 
     @Override
     public List<StockResponseDto> getAllStocks() {
-        return inventoryRepository.findAll()
-                .stream()
-                .map(inventory -> {
-                    StockResponseDto dto = new StockResponseDto();
-                    dto.setProductId(inventory.getProduct().getId());
-                    dto.setAvailableStock(inventory.getAvailableStock());
-                    return dto;
-                })
-                .collect(Collectors.toList());
+        List<Inventory> inventories = inventoryRepository.findAll();
+        List<StockResponseDto> stockResponseList = new ArrayList<>();
+
+        for (Inventory inventory : inventories) {
+            StockResponseDto dto = new StockResponseDto();
+            dto.setProductId(inventory.getProduct().getId());
+            dto.setAvailableStock(inventory.getAvailableStock());
+            stockResponseList.add(dto);
+        }
+
+        return stockResponseList;
     }
 
 //    @Override

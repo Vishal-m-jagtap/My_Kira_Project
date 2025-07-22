@@ -1,10 +1,10 @@
 package com.tp.service;
 
-import com.tp.model.dto.LoginRequestDto;
-import com.tp.model.dto.RegisterRequestDto;
-import com.tp.model.dto.UserDto;
+import com.tp.model.dto.*;
 import com.tp.model.entities.User;
 import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -29,4 +29,6 @@ public interface UserService {
     UserDto registerUser(RegisterRequestDto requestDto);
 
     public User getUserById(int id);
+
+    public ResponseEntity<ResponseDto<UserResponseDto>> uploadProfileImageByEmail(String email, MultipartFile imageFile);
 }

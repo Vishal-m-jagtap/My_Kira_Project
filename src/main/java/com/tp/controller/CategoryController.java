@@ -31,7 +31,7 @@ public class CategoryController {
     @GetMapping("/getAllCategories")
     public ResponseEntity<ResponseDto<List<CategoryDto>>> getAllCategories() {
         List<CategoryDto> categories = categoryService.getAllCategories();
-        return ResponseEntity.ok(new ResponseDto<>(200, "Fetch all categories successfully!", categories));
+        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.ALL_CATEGORY_FETCH_SUCCESS, categories));
     }
 
     @DeleteMapping("/deleteCategory")

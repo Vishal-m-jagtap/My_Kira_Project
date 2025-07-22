@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface InventoryService {
 
-    public int getInventoryByProductId(int productId);
+    public int getQuantityOfProductById(int productId);
 
 //    void updateAvailableStock(int productId, int newStock);
 
