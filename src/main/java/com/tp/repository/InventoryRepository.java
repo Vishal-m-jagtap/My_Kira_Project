@@ -1,0 +1,18 @@
+package com.tp.repository;
+
+import com.tp.model.entities.Inventory;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import java.util.List;
+
+public interface InventoryRepository extends JpaRepository<Inventory,Integer> {
+    @Query("SELECT i FROM Inventory i WHERE i.reservedStock > 0")
+    List<Inventory> findReserveStock();
+
+    Inventory findByProductId(int productId);
+
+    @Query("SELECT i.availableStock FROM Inventory i WHERE i.product.id = :productId")
+    int findAvailableStockByProduct_Id(int productId);
+
+}
