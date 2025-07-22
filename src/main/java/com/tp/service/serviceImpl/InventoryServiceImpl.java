@@ -11,38 +11,45 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
 public class InventoryServiceImpl implements InventoryService {
+
     private final InventoryRepository inventoryRepository;
     private final ModelMapper modelMapper;
-
     @Override
     public InventoryDto getStockByProductName(String productName) {
         Inventory inventory = inventoryRepository.findByProductNameIgnoreCase(productName)
                 .orElseThrow(() -> new StockNotAvailable(ExceptionConstant.STOCK_NOT_AVAILABLE));
         return modelMapper.map(inventory, InventoryDto.class);
     }
+
+    @Override
+    public int getQuantityOfProductById(int productId) {
+        return 0;
+    }
+
     public int getInventoryByProductId(int productId) {
         return inventoryRepository.findAvailableStockByProduct_Id(productId);
     }
 
     @Override
     public List<StockResponseDto> getAllStocks() {
-        return inventoryRepository.findAll()
-                .stream()
-                .map(inventory -> {
-                    StockResponseDto dto = new StockResponseDto();
-                    dto.setProductId(inventory.getProduct().getId());
-                    dto.setAvailableStock(inventory.getAvailableStock());
-                    return dto;
-                })
-                .collect(Collectors.toList());
+        List<Inventory> inventories = inventoryRepository.findAll();
+        List<StockResponseDto> stockResponseList = new ArrayList<>();
+
+        for (Inventory inventory : inventories) {
+            StockResponseDto dto = new StockResponseDto();
+            dto.setProductId(inventory.getProduct().getId());
+            dto.setAvailableStock(inventory.getAvailableStock());
+            stockResponseList.add(dto);
+        }
+
+        return stockResponseList;
     }
-
-
 
 }

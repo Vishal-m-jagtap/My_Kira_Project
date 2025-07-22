@@ -11,4 +11,10 @@ public interface ReviewService {
     ReviewResponseDto addReview(ReviewDto dto, List<MultipartFile> images) throws IOException;
 
     void deleteReviewByUserIdAndProductId(Integer userId, Integer productId);
+
+    List<ReviewResponseDto> getAllReviewsByUserId(Integer userId);
+
+    ReviewResponseDto updateReview(Integer reviewId, ReviewDto dto);
+
+
 }

@@ -1,7 +1,8 @@
 package com.tp.exceptions;
 
-public class ProductIsOutOfStock extends Throwable {
-    public ProductIsOutOfStock(String s) {
-        super(s);
+public class ProductIsOutOfStock extends RuntimeException{
+
+    public ProductIsOutOfStock(String msg) {
+        super(msg);
     }
 }

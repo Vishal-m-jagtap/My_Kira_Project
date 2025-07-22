@@ -9,11 +9,12 @@ import com.tp.model.entities.Inventory;
 import java.util.List;
 
 public interface InventoryService {
-    InventoryDto getStockByProductName(String productName);
+
+    public int getQuantityOfProductById(int productId);
     public int getInventoryByProductId(int productId);
+    InventoryDto getStockByProductName(String productName);
 
 //    void updateAvailableStock(int productId, int newStock);
 
     List<StockResponseDto> getAllStocks();
-
 }

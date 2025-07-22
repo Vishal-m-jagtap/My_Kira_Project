@@ -40,5 +40,21 @@ public class ReviewController {
         reviewService.deleteReviewByUserIdAndProductId(userId, productId);
         return new ResponseEntity<>("Review deleted successfully", HttpStatus.OK);
     }
+
+    @GetMapping("/getAll/{userId}")
+    public ResponseEntity<ResponseDto<List<ReviewResponseDto>>> getAllReviewsByUserId(@PathVariable Integer userId) {
+        List<ReviewResponseDto> reviews = reviewService.getAllReviewsByUserId(userId);
+        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.REVIEWS_FETCHED_SUCCESSFULLY, reviews));
+    }
+
+    @PutMapping("/update/{reviewId}")
+    public ResponseEntity<ResponseDto<ReviewResponseDto>> updateReview(
+            @PathVariable Integer reviewId,
+            @RequestBody ReviewDto reviewDto) {
+
+        ReviewResponseDto updatedReview = reviewService.updateReview(reviewId, reviewDto);
+        return ResponseEntity.ok(new ResponseDto<>(HttpStatus.OK.value(), Constant.REVIEW_UPDATED_SUCCESSFULLY, updatedReview));
+    }
+
 }
 

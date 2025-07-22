@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -74,25 +75,31 @@ public class AddressServiceImpl implements AddressService {
 
     @Override
     public List<AddressDto> addAddresses(List<AddressDto> addressDtos, User user) {
-        List<Address> addresses = addressDtos.stream()
-                .map(dto -> {
-                    Address address = modelMapper.map(dto, Address.class);
-                    address.setUser(user);
-                    return address;
-                })
-                .toList();
+
+        List<Address> addresses = new ArrayList<>();
+
+        for (AddressDto dto : addressDtos) {
+            Address address = modelMapper.map(dto, Address.class);
+            address.setUser(user);
+            addresses.add(address);
+        }
 
         List<Address> savedAddresses = addressRepository.saveAll(addresses);
 
-        return savedAddresses.stream()
-                .map(address -> modelMapper.map(address, AddressDto.class))
-                .toList();
+        List<AddressDto> result = new ArrayList<>();
+
+        for (Address saved : savedAddresses) {
+            AddressDto dto = modelMapper.map(saved, AddressDto.class);
+            result.add(dto);
+        }
+
+        return result;
     }
 
     @Override
     public void deleteAddressById(int addressId) {
         if (!addressRepository.existsById(addressId)) {
-            throw new ResourceNotFoundException("Address with id " + addressId + " not found");
+            throw new AddressNotFoundException(ExceptionConstant.ADDRESS_NOT_FOUND);
         }
         addressRepository.deleteById(addressId);
     }
@@ -102,7 +109,7 @@ public class AddressServiceImpl implements AddressService {
         Optional<Address> optionalAddress = addressRepository.findByIdAndUserId(addressId, userId);
 
         if (optionalAddress.isEmpty()) {
-            throw new ResourceNotFoundException("Address not found for user with given ID");
+            throw new AddressNotFoundException(ExceptionConstant.ADDRESS_NOT_FOUND);
         }
 
         addressRepository.deleteById(addressId);

@@ -43,7 +43,9 @@ public class ProductServiceImpl implements ProductService {
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
     private final ModelMapper modelMapper;
-
+    private final UserRepository userRepository;
+    private final CategoryService categoryService;
+    private final InventoryRepository inventoryRepository;
     @Override
     public Page<ProductDto> getProductsByCategory(String name, int page, int size) {
         Category category = categoryRepository.findCategoryByName(name);
@@ -75,57 +77,35 @@ public class ProductServiceImpl implements ProductService {
         productRepository.delete(product.get());
     }
 
-
-
-    private final UserRepository userRepository;
-//    private final ProductRepository productRepository;
-  //  private final CategoryRepository categoryRepository;
-    private final CategoryService categoryService;
-  //  private final ModelMapper modelMapper;
-    private final InventoryRepository inventoryRepository;
-
+    @Override
     public void addProductWithImage(ProductDto dto, MultipartFile imageFile, Principal principal) throws IOException {
-//         Check if user is Admin (pseudo-code)
         if (!isAdmin(principal)) {
-            throw new UnauthorizedException("Only admin can add products");
+            throw new UnauthorizedException(ExceptionConstant.UNAUTHORIZED);
         }
 
-        // Check if product already exists
         Optional<Product> existing = productRepository.findByNameAndBrand(dto.getName(), dto.getBrand());
         if (existing.isPresent()) {
-            throw new ProductAlreadyExist("Product with given name and brand already exists");
+            throw new ProductAlreadyExist(ExceptionConstant.PRODUCT_ALREADY_EXIST);
         }
 
-        // Find category
         Category category = categoryRepository.findByName(dto.getCategoryName());
         if (category == null) {
-            throw new RuntimeException("Category not found");
+            throw new RuntimeException(ExceptionConstant.CATEGORY_NOT_FOUND);
         }
 
-        // Create Product entity
-        Product product = new Product();
-        product.setName(dto.getName());
-        product.setDescription(dto.getDescription());
-        product.setPrice(dto.getPrice());
-        product.setBrand(dto.getBrand());
-        product.setQuantity(dto.getQuantity());
+        Product product = modelMapper.map(dto, Product.class);
+
         product.setCategory(category);
-        product.setDiscount(dto.getDiscount());
-        product.setMaxPurchaseQuantity(dto.getMaxPurchaseQuantity());
-        product.setRating(dto.getRating());
         product.setImage(imageFile.getBytes());
 
-        // Create Inventory and link it
         Inventory inventory = new Inventory();
         inventory.setAvailableStock(dto.getQuantity());
         inventory.setReservedStock(0);
-        inventory.setProduct(product);
+        inventory.setProduct(product);        // Set product in inventory
         product.setInventory(inventory);
 
-        // Save product (cascades to inventory)
         productRepository.save(product);
     }
-
     private boolean isAdmin(Principal principal) {
         return true;
     }

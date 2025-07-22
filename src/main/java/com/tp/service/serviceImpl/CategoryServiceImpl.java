@@ -13,8 +13,9 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
+
 
 @Service
 @RequiredArgsConstructor
@@ -33,9 +34,14 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public List<CategoryDto> getAllCategories() {
         List<Category> categories = categoryRepository.findAll();
-        return categories.stream()
-                .map(category -> modelMapper.map(category, CategoryDto.class))
-                .collect(Collectors.toList());
+        List<CategoryDto> categoryDtoList = new ArrayList<>();
+
+        for (Category category : categories) {
+            CategoryDto dto = modelMapper.map(category, CategoryDto.class);
+            categoryDtoList.add(dto);
+        }
+
+        return categoryDtoList;
     }
 
     @Override

@@ -12,8 +12,8 @@ public interface InventoryRepository extends JpaRepository<Inventory,Integer> {
     @Query("SELECT i.availableStock FROM Inventory i WHERE i.product.id = :productId")
     int findAvailableStockByProduct_Id(int productId);
 
-    @Query("SELECT i FROM Inventory i WHERE i.product.id = :productId")
-    Optional<Inventory> findByProduct_Id(int productId);
+//    @Query("SELECT i FROM Inventory i WHERE i.product.id = :productId")
+//    Optional<Inventory> findByProduct_Id(int productId);
 
 
 //    @Query("SELECT i.availableStock FROM Inventory i WHERE i.product.id = :productId")

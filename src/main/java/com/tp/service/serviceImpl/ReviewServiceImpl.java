@@ -85,4 +85,50 @@ public class ReviewServiceImpl implements ReviewService {
 
         return fileName;
     }
+
+    @Override
+    public List<ReviewResponseDto> getAllReviewsByUserId(Integer userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND));
+
+        List<Review> reviews = reviewRepository.findByUserId(userId);
+        if (reviews.isEmpty()) {
+            throw new ReviewNotFoundException(ExceptionConstant.REVIEW_NOT_FOUND);
+        }
+
+        List<ReviewResponseDto> responseList = new ArrayList<>();
+        for (Review review : reviews) {
+            ReviewResponseDto dto = new ReviewResponseDto(
+                    review.getId(),
+                    review.getRating(),
+                    review.getComment(),
+                    user.getName(),
+                    review.getProduct().getName(),
+                    review.getImagePaths()
+            );
+            responseList.add(dto);
+        }
+
+        return responseList;
+    }
+
+    @Override
+    public ReviewResponseDto updateReview(Integer reviewId, ReviewDto dto) {
+        Review review = reviewRepository.findById(reviewId)
+                .orElseThrow(() -> new ReviewNotFoundException(ExceptionConstant.REVIEW_NOT_FOUND));
+
+        review.setRating(dto.getRating());
+        review.setComment(dto.getComment());
+
+        Review updatedReview = reviewRepository.save(review);
+
+        return new ReviewResponseDto(
+                updatedReview.getId(),
+                updatedReview.getRating(),
+                updatedReview.getComment(),
+                updatedReview.getUser().getName(),
+                updatedReview.getProduct().getName(),
+                updatedReview.getImagePaths()
+        );
+    }
 }
