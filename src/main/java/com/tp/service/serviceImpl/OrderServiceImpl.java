@@ -42,7 +42,7 @@ public class OrderServiceImpl implements OrderService {
         }
         User user = userOptional.get();
         Cart cart = user.getCart();
-        Optional<Address> addressOptional=addressRepository.findById(orderDto.getOrderId());
+        Optional<Address> addressOptional=addressRepository.findById(user.getOrderId());
         if (!addressOptional.isPresent()){
             throw new AddressIsNotPresent(ExceptionConstant.ADDRESS_IS_NOT_PRESENT);
         }
@@ -251,6 +251,71 @@ public class OrderServiceImpl implements OrderService {
         );
     }
 
+    @Override
+    @PreAuthorize("hasRole('USER')")
+    public OrderResponseDto updateOrderAddress(int orderId, int newAddressId) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new OrderNotAvailable(ExceptionConstant.ORDER_IS_NOT_AVAILABLE));
 
+        Address newAddress = addressRepository.findById(newAddressId)
+                .orElseThrow(() -> new AddressIsNotPresent(ExceptionConstant.ADDRESS_IS_NOT_PRESENT));
+
+        order.setAddress(newAddress);
+        orderRepository.save(order);
+
+        List<OrderItemDto> itemDtos = order.getOrderItems().stream()
+                .map(item -> new OrderItemDto(
+                        item.getId(),
+                        order.getId(),
+                        item.getProduct().getId(),
+                        item.getProduct().getName(),
+                        item.getQuantity()
+                )).collect(Collectors.toList());
+
+        return new OrderResponseDto(
+                order.getId(),
+                order.getUser().getId(),
+                order.getStatus(),
+                order.getTotalAmount(),
+                order.getPurchaseDate(),
+                order.getDeliveredDate(),
+                itemDtos
+        );
+    }
+
+    @Override
+    @PreAuthorize("hasRole('USER')")
+    public List<OrderResponseDto> getOrdersByUserId(int userId) {
+        Optional<User> userOptional = userRepository.findById(userId);
+        if (userOptional.isEmpty()) {
+            throw new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
+        }
+
+        List<Order> orders = orderRepository.findByUserId(userId);
+        List<OrderResponseDto> responseList = new ArrayList<>();
+
+        for (Order order : orders) {
+            List<OrderItemDto> items = order.getOrderItems().stream()
+                    .map(item -> new OrderItemDto(
+                            item.getId(),
+                            order.getId(),
+                            item.getProduct().getId(),
+                            item.getProduct().getName(),
+                            item.getQuantity()
+                    )).collect(Collectors.toList());
+
+            OrderResponseDto dto = new OrderResponseDto(
+                    order.getId(),
+                    userId,
+                    order.getStatus(),
+                    order.getTotalAmount(),
+                    order.getPurchaseDate(),
+                    order.getDeliveredDate(),
+                    items
+            );
+            responseList.add(dto);
+        }
+        return responseList;
+    }
 
 }

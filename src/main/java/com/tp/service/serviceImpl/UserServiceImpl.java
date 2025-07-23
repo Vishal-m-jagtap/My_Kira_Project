@@ -176,7 +176,7 @@ public class UserServiceImpl implements UserService {
             throw new UserAlreadyExistException("Email already exists");
         }
         User user = modelMapper.map(requestDto, User.class);
-        user.setPassword(encoder.encode(user.getPassword())); // <----- ENCODE HERE!
+        user.setPassword(encoder.encode(user.getPassword()));
         user.setStatus(UserStatus.INACTIVE);
         user.setRole(UserRole.USER);
         Cart cart = new Cart();

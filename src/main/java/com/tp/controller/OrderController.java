@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.Console;
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -33,6 +34,18 @@ public class OrderController {
         OrderResponseDto orderResponseDto = orderService.cancelOrder(orderId);
         return ResponseEntity.status(HttpStatus.OK)
                 .body(new ResponseDto(HttpStatus.OK.value(), Constant.ORDER_CANCELLED_SUCCESS, orderResponseDto));
+    }
+    @PostMapping("/updateOrderAddress")
+    public ResponseEntity<ResponseDto> updateOrderAddress(@RequestParam int orderId, @RequestParam int newAddressId) {
+        OrderResponseDto orderResponseDto = orderService.updateOrderAddress(orderId, newAddressId);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ResponseDto(HttpStatus.OK.value(), Constant.UPDATE_ORDER_ADDRESS_SUCCESS, orderResponseDto));
+    }
+    @GetMapping("/getOrdersByUserId")
+    public ResponseEntity<ResponseDto> getOrdersByUserId(@RequestParam int userId) {
+        List<OrderResponseDto> orders = orderService.getOrdersByUserId(userId);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ResponseDto(HttpStatus.OK.value(), Constant.ORDERS_FETCH_SUCCESS, orders));
     }
 }
 

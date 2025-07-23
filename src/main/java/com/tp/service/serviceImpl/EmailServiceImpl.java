@@ -1,8 +1,7 @@
 package com.tp.service.serviceImpl;
 
-import com.tp.model.entities.Address;
-import com.tp.model.entities.Order;
-import com.tp.model.entities.OrderItem;
+import com.tp.model.entities.*;
+import com.tp.repository.UserRepository;
 import com.tp.service.EmailService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -16,19 +15,55 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EmailServiceImpl implements EmailService {
     private final JavaMailSender javaMailSender;
-
+    private final UserRepository userRepository;
 
     @Value("${spring.mail.username}")
     private String fromEmail;
 
     public void sendRegistrationEmail(String from, String to, String name) {
         SimpleMailMessage message = new SimpleMailMessage();
-        message.setFrom("noorainrsheikh@gmail.com");
+        message.setFrom(fromEmail);
         message.setTo(to);
         message.setSubject("Registration Successful");
-        message.setText("Hello " + name + ",\n\n You're registered successfully!");
+        message.setText(
+                "Dear " + name + ",\n\n" +
+                        "Welcome to KIRA!\n\n" +
+                        "We're excited to have you on board. Your registration was successful, and you're now part of a growing community that values innovation and convenience.\n\n" +
+                        "Feel free to explore our platform and enjoy a seamless experience with KIRA.\n\n" +
+                        "If you have any questions or need assistance, our team is always here to help.\n\n" +
+                        "Warm Regards,\n" +
+                        "The KIRA Team"
+        );
+
 
         javaMailSender.send(message);
+    }
+
+    @Override
+    public void notifyUsersAboutNewProduct(Product product) {
+        List<User> users = userRepository.findAll();
+
+        for (User user : users) {
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setFrom(fromEmail);
+            message.setTo(user.getEmail());
+            message.setSubject("🛒 New Product Added: " + product.getName());
+
+            message.setText(
+                    "Dear " + user.getName() + ",\n\n" +
+                            "Exciting news from KIRA!\n\n" +
+                            "We've just added a brand new product to our collection:\n\n" +
+                            "Product: " + product.getName() + "\n" +
+                            "Brand: " + product.getBrand() + "\n" +
+                            "Category: " + product.getCategory().getName() + "\n\n" +
+                            "Be among the first to check it out on our platform!\n\n" +
+                            "Thank you for being a valued member of the KIRA community.\n\n" +
+                            "Warm Regards,\n" +
+                            "The KIRA Team"
+            );
+
+            javaMailSender.send(message);
+        }
     }
 
     @Override

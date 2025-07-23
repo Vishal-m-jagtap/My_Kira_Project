@@ -14,9 +14,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/user")
@@ -27,7 +25,7 @@ public class UserController {
     @PostMapping("/register")
     public ResponseEntity<ResponseDto<UserDto>> register(@Valid @RequestBody RegisterRequestDto requestDto) {
         UserDto userDto = userService.registerUser(requestDto);
-        return ResponseEntity.ok(new ResponseDto<>(200, "Login successful", userDto));
+        return ResponseEntity.ok(new ResponseDto<>(200, "User Register Successfully", userDto));
     }
 
     @PostMapping("/login")
@@ -38,7 +36,7 @@ public class UserController {
     @PostMapping("/logout")
     public ResponseEntity<String> logout(HttpServletRequest request, Authentication authentication) {
         userService.logout(request.getHeader("Authorization"), authentication);
-        return ResponseEntity.ok("Logout successful. Your token is invalidated.");
+        return ResponseEntity.ok("Logout successful.");
     }
 
     @DeleteMapping("/deleteByMobileNumber")

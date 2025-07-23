@@ -31,7 +31,7 @@ public interface ProductService {
 
     List<BrandRatingDTO> getTopBrandsByCategory(int categoryId);
 
-    public void addProductWithImage(ProductDto dto, MultipartFile imageFile, Principal principal) throws IOException;
+    public void addProductWithImage(ProductDto dto, MultipartFile imageFile) throws IOException;
 
 
 }

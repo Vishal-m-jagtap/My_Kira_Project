@@ -15,6 +15,8 @@ public interface EmailService {
 
     void sendOrderPlacedMail(String email, String name, Order savedOrder, List<OrderItem> orderItems, Address address);
 
+    public void notifyUsersAboutNewProduct(Product product);
+
     //public void sendMail(String to, String subject, String body);
 }
 

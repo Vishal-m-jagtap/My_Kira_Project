@@ -14,6 +14,7 @@ import com.tp.repository.InventoryRepository;
 import com.tp.repository.ProductRepository;
 import com.tp.repository.UserRepository;
 import com.tp.service.CategoryService;
+import com.tp.service.EmailService;
 import com.tp.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
@@ -45,6 +46,7 @@ public class ProductServiceImpl implements ProductService {
     private final UserRepository userRepository;
     private final CategoryService categoryService;
     private final InventoryRepository inventoryRepository;
+    private final EmailService emailService;
 
     @Override
     public Page<ProductDto> getProductsByCategory(String name, int page, int size) {
@@ -92,11 +94,8 @@ public class ProductServiceImpl implements ProductService {
 
     @PreAuthorize("hasRole('ADMIN')")
     @Override
-    public void addProductWithImage(ProductDto dto, MultipartFile imageFile, Principal principal) throws IOException {
-        // Check if user is Admin
-        if (!isAdmin(principal)) {
-            throw new UnauthorizedException(ExceptionConstant.UNAUTHORIZED);
-        }
+    public void addProductWithImage(ProductDto dto, MultipartFile imageFile) throws IOException {
+
 
         // Check if product already exists
         Optional<Product> existing = productRepository.findByNameAndBrand(dto.getName(), dto.getBrand());
@@ -110,22 +109,24 @@ public class ProductServiceImpl implements ProductService {
             throw new RuntimeException(ExceptionConstant.CATEGORY_NOT_FOUND);
         }
 
-        // 4. Map DTO to Product (except image & category)
+        // Map DTO to Product (except image & category)
         Product product = modelMapper.map(dto, Product.class);
 
-        // 5. Set category and image manually
+        // Set category and image manually
         product.setCategory(category);
         product.setImage(imageFile.getBytes());
 
-        // 6. Map Inventory from dto
+        // map Inventory from dto
         Inventory inventory = new Inventory();
         inventory.setAvailableStock(dto.getQuantity());
         inventory.setReservedStock(0);
-        inventory.setProduct(product);        // Set product in inventory
+        inventory.setProduct(product);
         product.setInventory(inventory);
 
         // Save product (cascades to inventory)
         productRepository.save(product);
+
+        emailService.notifyUsersAboutNewProduct(product);
     }
 
     private boolean isAdmin(Principal principal) {

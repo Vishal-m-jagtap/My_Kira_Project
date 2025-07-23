@@ -109,13 +109,13 @@ public ResponseEntity<ResponseDto> updateProduct(@RequestParam int id,@RequestBo
     @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<String> addProduct(
             @RequestPart("product") String productJson,
-            @RequestPart("image") MultipartFile imageFile,
-            Principal principal
+            @RequestPart("image") MultipartFile imageFile
+
     ) throws JsonProcessingException {
         ProductDto productDto = new ObjectMapper().readValue(productJson, ProductDto.class);
         // your logic
         try {
-            productService.addProductWithImage(productDto, imageFile, principal);
+            productService.addProductWithImage(productDto, imageFile);
             return ResponseEntity.ok("Product added successfully");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
