@@ -3,10 +3,12 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/kira_db
-    username: postgres
+    url: jdbc:mysql://localhost:3306/kira_db?createDatabaseIfNotExist=true
+    username: root
     password: root
-    driver-class-name: org.postgresql.Driver
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+
 
   jpa:
     hibernate:
@@ -15,7 +17,18 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.dialect.PostgreSQLDialect
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  build:
+    version: "1.0"
+
+  accounts:
+    message: "welcome to kira related local project"
+    contactDetails:
+      name: "rushikesh - developer"
+      email: "rushikeshshingate07gmail.com"
+      onCallSuppprt:
+        -8459439196
 
   mail:
     host: smtp.gmail.com

@@ -42,7 +42,7 @@ public class OrderServiceImpl implements OrderService {
         }
         User user = userOptional.get();
         Cart cart = user.getCart();
-        Optional<Address> addressOptional=addressRepository.findById(user.getOrderId());
+        Optional<Address> addressOptional=addressRepository.findById(orderDto.getOrderId());
         if (!addressOptional.isPresent()){
             throw new AddressIsNotPresent(ExceptionConstant.ADDRESS_IS_NOT_PRESENT);
         }

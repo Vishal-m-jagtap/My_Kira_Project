@@ -54,6 +54,7 @@ public class ProductServiceImpl implements ProductService {
         if (category == null) {
             throw new CategoryNotFoundException(ExceptionConstant.CATEGORY_NOT_FOUND);
         }
+
         Page<Product> productPage = productRepository.findByCategory(category, PageRequest.of(page, size));
         return productPage.map(product -> modelMapper.map(product, ProductDto.class));
     }

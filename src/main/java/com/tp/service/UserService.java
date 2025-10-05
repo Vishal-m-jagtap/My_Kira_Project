@@ -11,7 +11,8 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 
 public interface UserService {
-    UserDto registerUser(RegisterRequestDto requestDto);
+  //  UserDto registerUser(RegisterRequestDto requestDto);
+      UserDto registerUser(RegisterRequestDto registerRequestDto);
 
     String login(LoginRequestDto loginRequestDto);
 

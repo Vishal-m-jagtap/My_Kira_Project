@@ -107,9 +107,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto updateUserByMobileNumber(String mobileNumber, UserDto userDto) {
+
         User existingUser = userRepository.findUserByMobileNumber(mobileNumber);
-        System.out.println("user mobile:->"+mobileNumber);
-        System.out.println("extUser=>:"+existingUser);
+
         if (existingUser == null) {
             throw new UserNotFoundException(ExceptionConstant.USER_NOT_FOUND);
         }

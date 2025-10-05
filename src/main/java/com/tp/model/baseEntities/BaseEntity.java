@@ -2,6 +2,10 @@ package com.tp.model.baseEntities;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.data.annotation.CreatedBy;
+import org.springframework.data.annotation.LastModifiedBy;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
 import java.time.LocalDateTime;
 
 @MappedSuperclass
@@ -9,6 +13,7 @@ import java.time.LocalDateTime;
 @Setter
 @ToString
 @NoArgsConstructor
+@EntityListeners(AuditingEntityListener.class)
 public class BaseEntity {
 
     @Column(name = "created_at", updatable = false)
@@ -16,6 +21,12 @@ public class BaseEntity {
 
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    @CreatedBy
+    private String createdBY;
+
+    @LastModifiedBy
+    private String updatedBy;
 
     @PrePersist
     protected void onCreate() {

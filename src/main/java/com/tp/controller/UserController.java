@@ -22,11 +22,24 @@ import org.springframework.web.bind.annotation.*;
 public class UserController {
     private final UserService userService;
 
+//    @PostMapping("/register")
+//    public ResponseEntity<ResponseDto<UserDto>> register(@Valid @RequestBody RegisterRequestDto requestDto) {
+//        UserDto userDto = userService.registerUser(requestDto);
+//        return ResponseEntity.ok(new ResponseDto<>(200, "User Register Successfully", userDto));
+//    }
+
     @PostMapping("/register")
-    public ResponseEntity<ResponseDto<UserDto>> register(@Valid @RequestBody RegisterRequestDto requestDto) {
-        UserDto userDto = userService.registerUser(requestDto);
-        return ResponseEntity.ok(new ResponseDto<>(200, "User Register Successfully", userDto));
-    }
+         public ResponseEntity<ResponseDto<UserDto>>register(@Valid  @RequestBody RegisterRequestDto requestDto){
+          UserDto userDto =userService.registerUser(requestDto);
+          return ResponseEntity.ok(new ResponseDto<>(200 , "User register Successfully", userDto));
+         }
+
+
+
+
+
+
+
 
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody LoginRequestDto loginRequestDto) {
@@ -56,8 +69,10 @@ public class UserController {
     }
     @PatchMapping("/updateUserByMobileNumber")
     public ResponseEntity<ResponseDto>updateUserByMobileNumber(@RequestParam String mobileNumber,@RequestBody UserDto userDto){
+
         UserDto userDto1= userService.updateUserByMobileNumber(mobileNumber,userDto);
         System.out.println("mobile number "+ mobileNumber);
+
        return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(HttpStatus.OK.value(),Constant.USER_UPDATED_SUCCESS,userDto1));
     }
     @PatchMapping("/updateUserByEmail")

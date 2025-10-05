@@ -5,10 +5,12 @@ import com.tp.model.dto.OrderDto;
 import com.tp.model.dto.OrderResponseDto;
 import com.tp.model.dto.ResponseDto;
 import com.tp.service.OrderService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.Console;
@@ -20,7 +22,7 @@ import java.util.List;
 public class OrderController {
     private final OrderService orderService;
     @PostMapping("/createOder")
-    public ResponseEntity<ResponseDto>createOrder(@RequestBody OrderDto orderDto){
+    public ResponseEntity<ResponseDto>createOrder(@Valid @RequestBody OrderDto orderDto){
         OrderResponseDto orderDto1=orderService.createOrder(orderDto);
         return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(HttpStatus.OK.value(), Constant.YOUR_ORDER_CREATED_SUCCESS,orderDto1));
     }

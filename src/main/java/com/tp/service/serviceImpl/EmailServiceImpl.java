@@ -36,7 +36,7 @@ public class EmailServiceImpl implements EmailService {
         );
 
 
-        javaMailSender.send(message);
+//        javaMailSender.send(message);
     }
 
     @Override

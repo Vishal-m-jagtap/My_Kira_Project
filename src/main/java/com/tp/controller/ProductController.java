@@ -8,12 +8,14 @@ import com.tp.repository.CategoryRepository;
 import com.tp.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.core.env.Environment;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+
 
 import java.io.IOException;
 import java.security.Principal;
@@ -26,6 +28,12 @@ public class ProductController {
     private final ProductService productService;
     private final ModelMapper modelMapper;
     private final CategoryRepository categoryRepository;
+    private final Environment environment;
+
+    @GetMapping("/env")
+    public ResponseEntity<String>getEnv(){
+         return ResponseEntity.status(HttpStatus.OK).body(environment.getProperty("JAVA_HOME"));
+    }
 
     @GetMapping("/getProductsByBrand")
     public ResponseEntity<ResponseDto<Page<ProductDto>>> getProductsByBrand(

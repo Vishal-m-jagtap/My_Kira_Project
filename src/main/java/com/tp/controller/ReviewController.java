@@ -5,6 +5,7 @@ import com.tp.model.dto.ResponseDto;
 import com.tp.model.dto.ReviewDto;
 import com.tp.model.dto.ReviewResponseDto;
 import com.tp.service.ReviewService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
