@@ -30,11 +30,12 @@ public class AddressServiceImpl implements AddressService {
     private final UserRepository userRepository;
     private final ModelMapper modelMapper;
 
-
+// this is my Address service Implementation
     public AddressDto getAddressByUserId(int userId) {
         Address address = addressRepository.findAddressByUserId(userId);
         if (address == null) {
             throw new AddressNotFoundException(ExceptionConstant.ADDRESS_NOT_FOUND);
+
         }
         return modelMapper.map(address,AddressDto.class);
 }
